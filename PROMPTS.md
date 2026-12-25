@@ -64,8 +64,8 @@ Using the attached image as the style reference, create the background of an emp
 Using the attached image as the style reference, create a game item sheet with exactly 9 separate cat-themed Lunar New Year items in a 3 x 3 grid, in this order. Row 1: a pink gift box with a big yellow bow, a closed red envelope with a golden paw-print seal, a round red paper lantern hanging on a short wooden stand. Row 2: a small round kumquat tree full of orange fruit in a red pot, a white lucky cat statue with one raised paw and a golden bell, a cute red and gold lion-dance head with big eyes. Row 3: a red festival drum with a cream drumhead and golden studs on short wooden legs, a hanging string of red firecrackers on a wooden stand, a pair of blank vertical red paper strips with a blank red diamond paper between them. Each one is seen straight from the front, soft light from the upper left, centered in its own cell with wide empty space around it. They must not touch each other. Plain solid magenta background (#FF00FF), no cast shadow, absolutely no text or letters, no grid lines. Aspect ratio 1:1.
 ```
 
-## 貝殼和昆蟲（選用）
-現在這 11 張是程式畫的，想換成和其他道具一樣的畫風時再用。檔案不用自己裁，把圖傳給 Claude 就好。
+## 貝殼和昆蟲
+11 張都換好了，不用再產。想重畫時再用這段。
 ```
 Using the attached image as the style reference, create one sheet of 11 separate cozy game item icons in a clean grid, 4 columns by 3 rows, last cell empty. Order, left to right, top to bottom: pink scallop shell, orange starfish, cream spiral conch shell, pink coral branch on a small rock, open blue shell with a large pearl, white butterfly seen from above, yellow swallowtail butterfly seen from above, red ladybug seen from above, blue-green dragonfly seen from above, firefly with a glowing yellow tail, brown rhinoceros beetle seen from above. Same soft painted style, same brown outline and same upper-left light on every icon. Each icon centered in its cell with wide empty space around it. Plain solid magenta background (#FF00FF), no cast shadows, no text, no grid lines. Aspect ratio 4:3.
 ```
