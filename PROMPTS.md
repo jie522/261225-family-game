@@ -71,7 +71,7 @@ Using the attached image as the style reference, create one sheet of 11 separate
 ```
 
 ## 新島的景物（一張 9 個）
-這些現在是程式畫的，換成手繪圖會更精緻。產圖時附上村莊那張圖當參考。
+9 張都換好了，不用再產。想重畫時再用這段，附上村莊那張圖當參考。
 ```
 Using the attached image as the style reference, create one sheet of 9 separate cozy island scenery sprites in a clean 3 by 3 grid. Row 1: a tall coconut palm tree with a slightly curved trunk and no coconuts, a cluster of three red mushrooms with cream spots, a short fallen mossy log seen from the side. Row 2: a round campfire with a ring of stones and crossed logs and warm flames, a small mossy stone garden lantern with a glowing window, a coral and cream striped beach parasol standing over a rolled beach mat. Row 3: a small cream canvas camping tent with coral trim and a fish-tail bow on top, a rounded grey boulder with moss, a wooden signpost with a blank board. Same soft painted style, same brown outline, same slightly-from-above view and same upper-left light on every sprite. Each one centered in its own cell with wide empty space around it, not touching each other. Plain solid magenta background (#FF00FF), no cast shadows, absolutely no text or letters, no grid lines. Aspect ratio 1:1.
 ```
