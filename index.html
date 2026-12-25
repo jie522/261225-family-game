@@ -115,9 +115,9 @@ const ITEMS={
 };
 for(const k in ITEMS)ITEMS[k].src=ART[k];
 const FURS=['橘虎斑','三花','白貓','灰虎斑','賓士','暹羅','藍貓','黑貓','奶茶','棕虎斑','薰衣草','全橘'];
-const CLOTH=['紅圍裙','藍圍裙','黃圍裙','綠圍裙','粉圍裙','紫圍裙','格子圍裙','小花圍裙','棕圍裙','深藍圍裙','碎花洋裝','吊帶褲','雨衣','針織背心','水手服'],ACC=['無','草帽','眼鏡','蝴蝶結','圍巾','小花','毛帽'],EYES=['圓圓眼','瞇眼笑','愛睏'];
+const CLOTH=['紅圍裙','藍圍裙','黃圍裙','綠圍裙','粉圍裙','紫圍裙','格子圍裙','小花圍裙','棕圍裙','深藍圍裙','碎花洋裝','吊帶褲','雨衣','針織背心','水手服','條紋睡衣','聖誕毛衣','廚師服','金魚浴衣'],ACC=['無','草帽','眼鏡','蝴蝶結','圍巾','小花','毛帽'],EYES=['圓圓眼','瞇眼笑','愛睏'];
 // ready-made cats: fur, clothes, eyes, accessory
-const CAST=[[0,11,0,1],[1,10,0,0],[3,13,0,2],[2,14,0,3],[4,8,2,2],[5,12,1,0],[6,11,0,4],[7,14,0,0],[8,10,1,5],[9,1,0,6],[10,4,0,3],[11,12,0,0],[1,7,1,5],[2,0,0,6],[4,13,0,3],[3,6,2,0],[8,11,0,0],[9,13,1,0],[5,5,0,5]].map(([fur,cloth,eye,acc])=>({fur,cloth,eye,acc,skin:0}));
+const CAST=[[0,11,0,1],[1,10,0,0],[3,13,0,2],[2,14,0,3],[4,8,2,2],[5,12,1,0],[6,11,0,4],[7,14,0,0],[8,10,1,5],[9,1,0,6],[10,4,0,3],[11,12,0,0],[1,7,1,5],[2,0,0,6],[4,13,0,3],[3,6,2,0],[8,11,0,0],[9,13,1,0],[5,16,0,5],[1,17,0,0],[0,15,2,0],[10,18,1,5],[2,16,0,6],[7,18,0,3],[9,17,1,0],[6,15,0,0]].map(([fur,cloth,eye,acc])=>({fur,cloth,eye,acc,skin:0}));
 const STAGES=[['廣場燈籠',300,'夜裡的廣場會亮起來'],['小魚噴水池',900,'廣場中央蓋一座噴水池'],['貓貓燈塔',2000,'西北岸的燈塔為大家照路'],['貓掌熱氣球',4000,'天空飄著全家的熱氣球']];
 const SAY=[['來這裡！','happy'],['一起釣魚','happy'],['幫我澆水','shy'],['謝謝你','love'],['好厲害！','wow'],['吃飯囉','happy'],['哈哈哈','laugh'],['晚安喵','sleepy']];
 const TIPS=['浮標沉下去就按「拉！」','幫家人澆水，收成變兩個','黃金錦鯉很難釣到喔','離線的家人也能收禮物','捐魚幣能蓋噴水池喔'];
@@ -376,27 +376,39 @@ const TURN=[[0,193,104,.34],[193,410,112,.17]];
 function legs(c){
   const id=['l',c.fur,c.cloth].join();let s=looks.get(id);if(s)return s;const a=art('fur'+(FURS[c.fur]?c.fur:0)),b=art('cloth'+c.cloth);if(!a||!b)return null;
   s=sheet(960,410);const k=s.getContext('2d'),y=Math.round(HEM(c)*410)+3;k.drawImage(a,0,0);if(c.cloth==12)k.drawImage(b,0,y,960,410-y,0,y,960,410-y);return put(looks,id,s,12)}
+// the side view with the standing legs taken out, so that walking legs can go under the clothes
+function legless(c,mood){
+  const z=q*92/410,id=['n',c.fur,c.cloth,c.eye|0,c.acc,mood,z.toFixed(3)].join();let o=sized.get(id);if(o)return o;
+  const s=look(c,mood),b=art('cloth'+c.cloth);if(!s||!b)return null;const t=sheet(320,410),e=t.getContext('2d');e.drawImage(s,-320,0);
+  const y=c.cloth==16?338:Math.round(HEM(c)*410)+5;e.clearRect(0,333,227,77);e.clearRect(0,345,320,65);e.drawImage(b,320,333,320,y-333,0,333,320,y-333);
+  const w=Math.ceil(320*z),h=Math.ceil(410*z),m=sheet(w,h),k=m.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(t,0,0,w,h);return put(sized,id,{c:m,w,h},160)}
 function fitted(c,mood){
   const z=q*92/410,id=(mood==='legs'?['l',c.fur,c.cloth,z.toFixed(3)]:[c.fur,c.cloth,c.eye|0,c.acc,mood,z.toFixed(3)]).join();let o=sized.get(id);if(o)return o;
-  const s=mood==='legs'?legs(c):look(c,mood);if(!s)return null;
+  let s=mood==='legs'?legs(c):look(c,mood);if(!s)return null;
   const w=Math.ceil(320*z),h=Math.ceil(410*z),m=sheet(w*5,h),k=m.getContext('2d');k.imageSmoothingQuality='high';
   for(let i=0;i<3;i++)k.drawImage(s,i*320,0,320,410,i*w,0,w,h);
   for(const[cell,from,dir]of[[3,0,1],[4,2,-1]])for(const[y0,y1,R,A]of TURN){const d0=Math.round(y0/410*h),d1=Math.round(y1/410*h),src=x=>{const u=(x/w*320-160)/R;return Math.abs(u)<1?(u+dir*A*(1-u*u))*R+160:x/w*320};
     for(let x=0;x<w;x++){const a=src(x),b=src(x+1);k.drawImage(s,from*320+a,y0,Math.max(.5,Math.min(b,320)-a),y1-y0,cell*w+x,d0,1,d1-d0)}}
-  return put(sized,id,{c:m,w,h},90)}
-/* Painted walking steps for the apron outfits: four side-view bodies, 360 wide, with this cat's face on each */
-const STEPS=[0,1,2,3,2,1];
+  return put(sized,id,{c:m,w,h},160)}
+/* Painted walking steps. Strips of 216x246 cells: the aprons walk to the side, front and back, the overalls,
+   raincoat and vest to the side. The skirts, sweater and chef coat borrow the legs of the vest strip. */
+const SIDE=[0,1,2,3,2,1],SIDEV=[0,1,2,3,4,2],FRONT=[0,1,2,3,2,1],BACK=[0,1,1,0,2,2];
+const beat=(c,d)=>d==0||d==3?FRONT:d==2||d==4?BACK:c.cloth<13?c.cloth==10?SIDEV:SIDE:SIDEV;
 // How far down each outfit reaches; below it only the legs move. Trousers and the vest move as one with the legs.
-const HEM=c=>c.cloth<10?.882:[.893,0,.866,0,.888][c.cloth-10]||0;
-function strides(c,mood){
-  const full=c.cloth<10;if(!full&&c.cloth!=10&&c.cloth!=14)return null;
-  const z=q*92/410,id=['w',c.fur,full?c.cloth:'',full?[c.eye|0,c.acc,mood]:'',z.toFixed(3)].join();let o=sized.get(id);if(o)return o;
-  const a=art('walk'+(FURS[c.fur]?c.fur:0)),b=full&&art('step'+(CLOTH[c.cloth]?c.cloth:0));if(!a||full&&!b)return null;
-  const w=Math.ceil(360*z),h=Math.ceil(410*z),m=sheet(w*4,h),k=m.getContext('2d');k.imageSmoothingQuality='high';let f;
-  if(full){f=sheet(960,410);const e=f.getContext('2d');eyes(e,c,mood);wear(e,c.acc)}
-  for(let i=0;i<4;i++)if(full){k.drawImage(a,i*360,0,360,410,i*w,0,w,h);k.drawImage(b,i*360,0,360,410,i*w,0,w,h);k.drawImage(f,320,0,320,410,i*w,0,w*320/360,h)}
-    else k.drawImage(a,i*360,334,232,76,i*w,h*334/410,w*232/360,h*76/410);
-  return put(sized,id,{c:m,w,h},90)}
+const HEM=c=>c.cloth<10?.882:[.893,0,.866,0,.888,0,0,.888,.893][c.cloth-10]||0;
+function strides(c,mood,d){
+  const n=c.cloth,ap=n<10,own=n>10&&n<14,borrow=[10,14,16,17,18].includes(n);if(!ap&&(d!=1||!own&&!borrow))return null;
+  const z=q*92/410,id=['w',d,c.fur,n,borrow?'':[c.eye|0,c.acc,mood],z.toFixed(3)].join();let o=sized.get(id);if(o)return o;
+  const v=d==1?['walk','step']:d==0||d==3?['front','fstep']:['back','bstep'],fur=FURS[c.fur]?c.fur:0;
+  const a=art(ap?v[0]+fur:'walk'+(own?n:13)+'_'+fur),b=ap&&art(v[1]+n);if(!a||ap&&!b)return null;
+  const N=Math.round(a.naturalWidth/216),w=Math.ceil(360*z),h=Math.ceil(410*z),m=sheet(w*N,h),k=m.getContext('2d');k.imageSmoothingQuality='high';
+  if(borrow){for(let i=0;i<N;i++)for(const[x,y,e]of[[140,197,14],[158,211,35]])k.drawImage(a,i*216,y,x,e,i*w,y*h/246,x*w/216,e*h/246);return put(sized,id,{c:m,w,h},160)}
+  const f=sheet(960,410),e=f.getContext('2d');eyes(e,c,mood);wear(e,c.acc);const cell=d==1?1:d==0||d==3?0:2;
+  let t=sheet(216*N,246),y=t.getContext('2d');y.drawImage(a,0,0);if(b)y.drawImage(b,0,0);for(let i=0;i<N;i++)y.drawImage(f,cell*320,0,320,410,i*216,0,192,246);
+  if(d<3)k.drawImage(t,0,0,w*N,h);
+  else for(const[y0,y1,R,A]of TURN){const d0=Math.round(y0/410*h),d1=Math.round(y1/410*h),dir=d==3?1:-1,src=x=>{const u=(x/w*360-160)/R;return Math.abs(u)<1?(u+dir*A*(1-u*u))*R+160:x/w*360};
+    for(let i=0;i<N;i++)for(let x=0;x<w;x++){const l=src(x),r=src(x+1);k.drawImage(t,(i*360+l)*.6,y0*.6,Math.max(.3,(Math.min(r,360)-l)*.6),(y1-y0)*.6,i*w+x,d0,1,d1-d0)}}
+  return put(sized,id,{c:m,w,h},160)}
 const NOTE={happy:'♪',laugh:'♫',wow:'！',sad:'…',angry:'＃',shy:'～',sleepy:'Zz'};
 // d: 0 front, 1 side, 2 back, 3 front-side, 4 back-side; f<0 faces left
 function drawCat(k,c,{f=1,d=0,mv,sleep,t=0,fishing:fi,mood='',age=9}){
@@ -411,13 +423,16 @@ function drawCat(k,c,{f=1,d=0,mv,sleep,t=0,fishing:fi,mood='',age=9}){
   if(ui){part(0,1);k.restore();return}
   if(sleep){const b=calm?1:1+Math.sin(t*2)*.014;k.scale(1/b,b);k.translate(0,5);part(0,.93);k.restore();return}
   if(calm){part(0,1);k.restore();return}
-  const st4=mv?d==1&&strides(c,face):void strides(c,''); // standing still also gets the walk pictures ready
-  if(st4&&c.cloth<10){const p=t*12.500/T*6,i=STEPS[Math.floor(p)%6];k.rotate(-.03);k.drawImage(st4.c,i*st4.w,0,st4.w,st4.h,-W/2,-H+3-Math.abs(Math.sin(p*Math.PI/6))*2.500,H*360/410,H);k.restore();return}
+  const st4=mv?strides(c,face,d):void[1,0,2].forEach(v=>strides(c,'',v)); // standing still also gets the walk pictures ready
+  if(st4){
+    const p=t*12.500/T*6,i=beat(c,d)[Math.floor(p)%6],up=Math.abs(Math.sin(p*Math.PI/6))*2.500,ww=H*360/410,no=c.cloth>9&&(c.cloth<11||c.cloth>13)&&legless(c,face);
+    if(c.cloth<10||c.cloth>10&&c.cloth<14||no){if(d==1)k.rotate(-.03);k.drawImage(st4.c,i*st4.w,0,st4.w,st4.h,-W/2,-H+3-(no?0:up),ww,H);
+      if(no)k.drawImage(no.c,-W/2,-H+3,W,H);k.restore();return}
+  }
   if(mv){
     const p=t*12.500,st=Math.sin(p),up=Math.abs(st),side=d==1,half=u.w*(side?.43:.5),lap=.05,lg=hem&&fitted(c,'legs')||u,swing=side?6:d>2?4:0,lift=d==2?3:5.500,lean=side?-.05:d>2?-.03:0;
     // legs reach forward and push back in turn
-    if(st4){const i=STEPS[Math.floor(p/T*6+6)%6];k.drawImage(st4.c,i*st4.w,0,st4.w,st4.h,-W/2,-H+3,H*360/410,H)}
-    else for(const[x,ww,s,co]of[[0,half,st,Math.cos(p)],[half,u.w-half,-st,-Math.cos(p)]]){const v=W/u.w;k.drawImage(lg.c,sx+x,(HIP-lap)*u.h,ww,(1-HIP+lap)*u.h,-W/2+x*v-co*swing,-H+3+(HIP-lap)*H-Math.max(0,s)*lift,ww*v,(1-HIP+lap)*H)}
+    for(const[x,ww,s,co]of[[0,half,st,Math.cos(p)],[half,u.w-half,-st,-Math.cos(p)]]){const v=W/u.w;k.drawImage(lg.c,sx+x,(HIP-lap)*u.h,ww,(1-HIP+lap)*u.h,-W/2+x*v-co*swing,-H+3+(HIP-lap)*H-Math.max(0,s)*lift,ww*v,(1-HIP+lap)*H)}
     // the body springs up from each step, and the head follows a beat later
     const sq=1+(up-.5)*.045;k.save();k.rotate(lean+st*.028);k.scale(1/sq,sq);part(NECK-.03,HIP+(hem?.012:0),0,-up*(hem?1.500:3));
     k.translate(0,-H*.5);k.rotate(Math.sin(p-.7)*.045);k.translate(0,H*.5);part(0,NECK,0,-up*(hem?1.500:3)-Math.abs(Math.sin(p-.5)));k.restore()
