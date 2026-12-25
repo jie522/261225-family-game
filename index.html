@@ -104,20 +104,20 @@ const ITEMS={
  s_radish:{n:'紅蘿蔔種子',buy:8,crop:'radish',min:2},
  s_tomato:{n:'番茄種子',buy:18,crop:'tomato',min:10},
  s_pumpkin:{n:'南瓜種子',buy:45,crop:'pumpkin',min:60},
- d_flower:{n:'花圃',buy:40,deco:1},
+ d_flower:{n:'花圃',buy:40,w:62,deco:1},
  d_lamp:{n:'小魚燈籠',buy:60,w:42,deco:1,lamp:1},
- d_bench:{n:'木長椅',buy:80,deco:1},
+ d_bench:{n:'木長椅',buy:80,w:74,deco:1},
  d_chair:{n:'貓耳木椅',buy:70,w:56,deco:1},
  d_yarn:{n:'大毛線球',buy:50,w:46,deco:1},
- d_snow:{n:'喵雪人',buy:90,deco:1},
- d_flag:{n:'鯉魚旗',buy:120,deco:1},
- d_tower:{n:'貓跳台',buy:200,deco:1}
+ d_snow:{n:'喵雪人',buy:90,w:74,deco:1},
+ d_flag:{n:'鯉魚旗',buy:120,w:96,deco:1},
+ d_tower:{n:'貓跳台',buy:200,w:92,deco:1}
 };
 for(const k in ITEMS)ITEMS[k].src=ART[k];
 const FURS=['橘虎斑','三花','白貓','灰虎斑','賓士','暹羅','藍貓','黑貓','奶茶','棕虎斑','薰衣草','全橘'];
-const CLOTH=['#d9604c','#5f9fc0','#f3c44e','#7fb58c','#f0a0ac','#9a84bd','repeating-conic-gradient(#e06a56 0 25%,#f4b3a2 0 50%) 0/16px 16px','radial-gradient(#fff 25%,#92c5d6 28%) 0/14px 14px','#9a6a45','#3f567c'],ACC=['無','草帽','眼鏡','蝴蝶結','圍巾','小花','毛帽'],EYES=['圓圓眼','瞇眼笑','愛睏'];
+const CLOTH=['紅圍裙','藍圍裙','黃圍裙','綠圍裙','粉圍裙','紫圍裙','格子圍裙','小花圍裙','棕圍裙','深藍圍裙','碎花洋裝','吊帶褲','雨衣','針織背心','水手服'],ACC=['無','草帽','眼鏡','蝴蝶結','圍巾','小花','毛帽'],EYES=['圓圓眼','瞇眼笑','愛睏'];
 // ready-made cats: fur, clothes, eyes, accessory
-const CAST=[[0,0,0,0],[1,4,0,1],[3,9,0,4],[2,2,0,5],[4,8,2,2],[5,5,1,2],[6,6,0,3],[7,7,0,0],[8,3,1,1],[9,1,0,6],[10,4,0,3],[11,9,1,4],[1,7,1,5],[2,0,0,6],[4,2,0,3],[3,6,2,0]].map(([fur,cloth,eye,acc])=>({fur,cloth,eye,acc,skin:0}));
+const CAST=[[0,11,0,1],[1,10,0,0],[3,13,0,2],[2,14,0,3],[4,8,2,2],[5,12,1,0],[6,11,0,4],[7,14,0,0],[8,10,1,5],[9,1,0,6],[10,4,0,3],[11,12,0,0],[1,7,1,5],[2,0,0,6],[4,13,0,3],[3,6,2,0],[8,11,0,0],[9,13,1,0],[5,5,0,5]].map(([fur,cloth,eye,acc])=>({fur,cloth,eye,acc,skin:0}));
 const STAGES=[['廣場燈籠',300,'夜裡的廣場會亮起來'],['小魚噴水池',900,'廣場中央蓋一座噴水池'],['貓貓燈塔',2000,'西北岸的燈塔為大家照路'],['貓掌熱氣球',4000,'天空飄著全家的熱氣球']];
 const SAY=[['來這裡！','happy'],['一起釣魚','happy'],['幫我澆水','shy'],['謝謝你','love'],['好厲害！','wow'],['吃飯囉','happy'],['哈哈哈','laugh'],['晚安喵','sleepy']];
 const TIPS=['浮標沉下去就按「拉！」','幫家人澆水，收成變兩個','黃金錦鯉很難釣到喔','離線的家人也能收禮物','捐魚幣能蓋噴水池喔'];
@@ -232,7 +232,7 @@ const VIEW={
   <label for="nm">名字</label><input id="nm" maxlength="8" autocomplete="off" placeholder="例如：橘子" value="${esc(d.name)}">
   <div class="head"><h3>挑一隻喜歡的</h3><button data-a="dice">隨機搭配</button></div><div class="cast">${CASTS.map((c,i)=>`<button data-a="cast" data-v="${i}" aria-label="角色 ${i+1}" aria-pressed="${['skin','fur','cloth','eye','acc'].every(k=>(c[k]|0)===(d[k]|0))}"><canvas width="150" height="150" data-cast="${i}"></canvas></button>`).join('')}</div>
   ${`<h3>毛色</h3><div class="cast">${FURS.map((f,i)=>`<button data-a="fur" data-v="${i}" aria-pressed="${d.fur==i}"><canvas width="150" height="150" data-furpic="${i}"></canvas>${f}</button>`).join('')}</div>
-  <h3>衣服</h3><div class="opts">${CLOTH.map((c,i)=>`<button class="sw" style="background:${c}" aria-label="衣服 ${i+1}" data-a="cloth" data-v="${i}" aria-pressed="${d.cloth==i}"></button>`).join('')}</div>
+  <h3>衣服</h3><div class="cast">${CLOTH.map((c,i)=>`<button data-a="cloth" data-v="${i}" aria-pressed="${d.cloth==i}"><canvas width="150" height="150" data-clothpic="${i}"></canvas>${c}</button>`).join('')}</div>
   <h3>眼睛</h3><div class="opts">${EYES.map((c,i)=>`<button data-a="eye" data-v="${i}" aria-pressed="${(d.eye|0)==i}">${c}</button>`).join('')}</div>
   <h3>配件</h3><div class="opts">${ACC.map((c,i)=>`<button data-a="acc" data-v="${i}" aria-pressed="${d.acc==i}">${c}</button>`).join('')}</div>`}
   <p></p><div class="opts"><button class="main" data-a="made">${me?'換好了':'上島'}</button>${me?`<button data-a="leave">${sure?'再按一次，永久刪除這隻貓':'刪除這隻貓'}</button>`:''}</div>`},
@@ -254,8 +254,8 @@ function render(){
   faces();
 }
 const face=(c,cat,head)=>{const k=c.getContext('2d'),z=c.width/100;k.setTransform(z,0,0,z,0,0);k.clearRect(0,0,100,100);if(!cat)return;k.imageSmoothingQuality='high';
-  if(head){const s=look(cat,head===true?'':head);if(s)k.drawImage(s,40,2,240,200,2,10,96,80);return}k.translate(50,95);drawCat(k,cat,{})};
-function faces(){const e=$('panel');e.querySelectorAll('[data-cat]').forEach(c=>face(c,S.cats[c.dataset.cat]));e.querySelectorAll('[data-cast]').forEach(c=>face(c,CASTS[c.dataset.cast]));e.querySelectorAll('[data-furpic]').forEach(c=>face(c,{fur:+c.dataset.furpic,cloth:draft?.cloth|0,eye:0,acc:0},true));e.querySelectorAll('[data-mood]').forEach(c=>face(c,me,c.dataset.mood));if($('pv'))face($('pv'),draft)}
+  if(head){const s=look(cat,head===true||head==='body'?'':head);if(s&&head==='body'){k.drawImage(s,30,165,260,245,2,3,96,90);return}if(s)k.drawImage(s,40,2,240,200,2,10,96,80);return}k.translate(50,95);drawCat(k,cat,{})};
+function faces(){const e=$('panel');e.querySelectorAll('[data-cat]').forEach(c=>face(c,S.cats[c.dataset.cat]));e.querySelectorAll('[data-cast]').forEach(c=>face(c,CASTS[c.dataset.cast]));e.querySelectorAll('[data-furpic]').forEach(c=>face(c,{fur:+c.dataset.furpic,cloth:draft?.cloth|0,eye:0,acc:0},true));e.querySelectorAll('[data-clothpic]').forEach(c=>face(c,{fur:draft?.fur|0,cloth:+c.dataset.clothpic,eye:0,acc:0},'body'));e.querySelectorAll('[data-mood]').forEach(c=>face(c,me,c.dataset.mood));if($('pv'))face($('pv'),draft)}
 const CASTS=[...SKINS.map(k=>({...k.look,skin:0})),...CAST];
 function open(p,a=null){goal=null;arg=a;sure=false;panel=p;$('panel').scrollTop=0;render()}
 const close=()=>{panel='';render();save()};
@@ -373,13 +373,29 @@ function look(c,mood=''){
 /* The look at the size it is shown, with two extra cells: turned a little to the left, seen from the front (3)
    and from behind (4). They are made by sliding the middle of the head and body round, as on a ball. */
 const TURN=[[0,193,104,.34],[193,410,112,.17]];
+function legs(c){
+  const id=['l',c.fur,c.cloth].join();let s=looks.get(id);if(s)return s;const a=art('fur'+(FURS[c.fur]?c.fur:0)),b=art('cloth'+c.cloth);if(!a||!b)return null;
+  s=sheet(960,410);const k=s.getContext('2d'),y=Math.round(HEM(c)*410)+3;k.drawImage(a,0,0);if(c.cloth==12)k.drawImage(b,0,y,960,410-y,0,y,960,410-y);return put(looks,id,s,12)}
 function fitted(c,mood){
-  const z=q*92/410,id=[c.fur,c.cloth,c.eye|0,c.acc,mood,z.toFixed(3)].join();let o=sized.get(id);if(o)return o;
-  const s=look(c,mood);if(!s)return null;
+  const z=q*92/410,id=(mood==='legs'?['l',c.fur,c.cloth,z.toFixed(3)]:[c.fur,c.cloth,c.eye|0,c.acc,mood,z.toFixed(3)]).join();let o=sized.get(id);if(o)return o;
+  const s=mood==='legs'?legs(c):look(c,mood);if(!s)return null;
   const w=Math.ceil(320*z),h=Math.ceil(410*z),m=sheet(w*5,h),k=m.getContext('2d');k.imageSmoothingQuality='high';
   for(let i=0;i<3;i++)k.drawImage(s,i*320,0,320,410,i*w,0,w,h);
   for(const[cell,from,dir]of[[3,0,1],[4,2,-1]])for(const[y0,y1,R,A]of TURN){const d0=Math.round(y0/410*h),d1=Math.round(y1/410*h),src=x=>{const u=(x/w*320-160)/R;return Math.abs(u)<1?(u+dir*A*(1-u*u))*R+160:x/w*320};
     for(let x=0;x<w;x++){const a=src(x),b=src(x+1);k.drawImage(s,from*320+a,y0,Math.max(.5,Math.min(b,320)-a),y1-y0,cell*w+x,d0,1,d1-d0)}}
+  return put(sized,id,{c:m,w,h},90)}
+/* Painted walking steps for the apron outfits: four side-view bodies, 360 wide, with this cat's face on each */
+const STEPS=[0,1,2,3,2,1];
+// How far down each outfit reaches; below it only the legs move. Trousers and the vest move as one with the legs.
+const HEM=c=>c.cloth<10?.882:[.893,0,.866,0,.888][c.cloth-10]||0;
+function strides(c,mood){
+  const full=c.cloth<10;if(!full&&c.cloth!=10&&c.cloth!=14)return null;
+  const z=q*92/410,id=['w',c.fur,full?c.cloth:'',full?[c.eye|0,c.acc,mood]:'',z.toFixed(3)].join();let o=sized.get(id);if(o)return o;
+  const a=art('walk'+(FURS[c.fur]?c.fur:0)),b=full&&art('step'+(CLOTH[c.cloth]?c.cloth:0));if(!a||full&&!b)return null;
+  const w=Math.ceil(360*z),h=Math.ceil(410*z),m=sheet(w*4,h),k=m.getContext('2d');k.imageSmoothingQuality='high';let f;
+  if(full){f=sheet(960,410);const e=f.getContext('2d');eyes(e,c,mood);wear(e,c.acc)}
+  for(let i=0;i<4;i++)if(full){k.drawImage(a,i*360,0,360,410,i*w,0,w,h);k.drawImage(b,i*360,0,360,410,i*w,0,w,h);k.drawImage(f,320,0,320,410,i*w,0,w*320/360,h)}
+    else k.drawImage(a,i*360,334,232,76,i*w,h*334/410,w*232/360,h*76/410);
   return put(sized,id,{c:m,w,h},90)}
 const NOTE={happy:'♪',laugh:'♫',wow:'！',sad:'…',angry:'＃',shy:'～',sleepy:'Zz'};
 // d: 0 front, 1 side, 2 back, 3 front-side, 4 back-side; f<0 faces left
@@ -390,18 +406,21 @@ function drawCat(k,c,{f=1,d=0,mv,sleep,t=0,fishing:fi,mood='',age=9}){
   let face=sleep?'shut':MOODS[mood]?mood:'';if(!face&&!ui&&!calm&&(t+c.fur*1.310+c.cloth*.77)%3.600<.13)face='shut';
   let u;if(ui){const s=look(c,face);u=s&&{c:s,w:320,h:410}}else u=fitted(c,face)||fitted(c,'');
   if(!u)return;
-  const sx=d*u.w,part=(a,b,dx=0,dy=0)=>k.drawImage(u.c,sx,a*u.h,u.w,(b-a)*u.h,-W/2+dx,-H+3+a*H+dy,W,(b-a)*H),NECK=.471,HIP=.902;
+  const sx=d*u.w,part=(a,b,dx=0,dy=0)=>k.drawImage(u.c,sx,a*u.h,u.w,(b-a)*u.h,-W/2+dx,-H+3+a*H+dy,W,(b-a)*H),NECK=.471,hem=HEM(c),HIP=hem||.902;
   k.save();if((d==1||d>2)&&f>0)k.scale(-1,1);
   if(ui){part(0,1);k.restore();return}
   if(sleep){const b=calm?1:1+Math.sin(t*2)*.014;k.scale(1/b,b);k.translate(0,5);part(0,.93);k.restore();return}
   if(calm){part(0,1);k.restore();return}
+  const st4=mv?d==1&&strides(c,face):void strides(c,''); // standing still also gets the walk pictures ready
+  if(st4&&c.cloth<10){const p=t*12.500/T*6,i=STEPS[Math.floor(p)%6];k.rotate(-.03);k.drawImage(st4.c,i*st4.w,0,st4.w,st4.h,-W/2,-H+3-Math.abs(Math.sin(p*Math.PI/6))*2.500,H*360/410,H);k.restore();return}
   if(mv){
-    const p=t*12.500,st=Math.sin(p),up=Math.abs(st),side=d==1,half=u.w*(side?.43:.5),lap=.05,swing=side?6:d>2?4:0,lift=d==2?3:5.500,lean=side?-.05:d>2?-.03:0;
+    const p=t*12.500,st=Math.sin(p),up=Math.abs(st),side=d==1,half=u.w*(side?.43:.5),lap=.05,lg=hem&&fitted(c,'legs')||u,swing=side?6:d>2?4:0,lift=d==2?3:5.500,lean=side?-.05:d>2?-.03:0;
     // legs reach forward and push back in turn
-    for(const[x,ww,s,co]of[[0,half,st,Math.cos(p)],[half,u.w-half,-st,-Math.cos(p)]]){const v=W/u.w;k.drawImage(u.c,sx+x,(HIP-lap)*u.h,ww,(1-HIP+lap)*u.h,-W/2+x*v-co*swing,-H+3+(HIP-lap)*H-Math.max(0,s)*lift,ww*v,(1-HIP+lap)*H)}
+    if(st4){const i=STEPS[Math.floor(p/T*6+6)%6];k.drawImage(st4.c,i*st4.w,0,st4.w,st4.h,-W/2,-H+3,H*360/410,H)}
+    else for(const[x,ww,s,co]of[[0,half,st,Math.cos(p)],[half,u.w-half,-st,-Math.cos(p)]]){const v=W/u.w;k.drawImage(lg.c,sx+x,(HIP-lap)*u.h,ww,(1-HIP+lap)*u.h,-W/2+x*v-co*swing,-H+3+(HIP-lap)*H-Math.max(0,s)*lift,ww*v,(1-HIP+lap)*H)}
     // the body springs up from each step, and the head follows a beat later
-    const sq=1+(up-.5)*.045;k.save();k.rotate(lean+st*.028);k.scale(1/sq,sq);part(NECK-.03,HIP,0,-up*3);
-    k.translate(0,-H*.5);k.rotate(Math.sin(p-.7)*.045);k.translate(0,H*.5);part(0,NECK,0,-Math.abs(Math.sin(p-.5))*4);k.restore()
+    const sq=1+(up-.5)*.045;k.save();k.rotate(lean+st*.028);k.scale(1/sq,sq);part(NECK-.03,HIP+(hem?.012:0),0,-up*(hem?1.500:3));
+    k.translate(0,-H*.5);k.rotate(Math.sin(p-.7)*.045);k.translate(0,H*.5);part(0,NECK,0,-up*(hem?1.500:3)-Math.abs(Math.sin(p-.5)));k.restore()
   }else{
     // standing: breathing, plus a little act for each mood
     const e=Math.max(0,1-age/1.600),br=Math.sin(t*2.300+c.fur)*.010;let jump=0,sh=0,tilt=Math.sin(t*1.100+c.fur)*.018,sq=1+br;
@@ -494,14 +513,14 @@ function draw(){
   for(const d of Object.values(S.decor)){const it=ITEMS[d.k];if(!it)continue;add(d.y,d.x,50,110,()=>pic(d.k,d.x,d.y+3,it.w||66));if(it.lamp)lamps.push([d.x+10,d.y-52,100])}
   if(st>0)for(const[x,y]of SQL){add(y,x,40,130,()=>pic('lamp',x,y,42,false));lamps.push([x+11,y-88,150])}
   if(st>1)add(640,800,100,140,()=>{pic('fountain',800,662,178);if(!calm)for(let i=0;i<5;i++){const a=(t0*.7+i/5)%1;ell(g,800+(i-2)*22,592+a*26,2.200,3,'#ffffffb0')}});
-  if(st>2){add(450,330,60,190,()=>pic('lighthouse',330,452,92));lamps.push([330,308,230])}
+  if(st>2){add(450,330,60,190,()=>pic('lighthouse',330,458,104));lamps.push([330,306,230])}
   const one=(c,x,y,o,s,mine)=>add(y,x,60,130,()=>{if(o.mood&&!s)talk.push(()=>moodMark(x,y,o.mood,o.age));g.save();g.translate(x,y);drawCat(g,c,{...o,t:t0});g.restore();talk.push(()=>{const l=tag(String(c.name).slice(0,8),mine);g.drawImage(l,x-l.w/2,y+6,l.w,24);if(o.sleep){g.font='18px Huninn,sans-serif';g.textAlign='left';g.lineWidth=4;g.strokeStyle='#fff8ea';g.fillStyle='#6b8fb0';const u=calm?0:Math.sin(t0*2)*3;g.strokeText('Z z',x+24,y-74+u);g.fillText('Z z',x+24,y-74+u)}if(s)bubble(x,y-100,s)})});
   for(const f of family()){const p=f.p?.presence;one(S.cats[f.id],f.x,f.y,{f:p?+p.f:1,d:clamp(p?.d|0,0,4),mood:!f.sleep&&MOODS[p?.mood?.m]?p.mood.m:'',age:f.s?t0-(f.s.mt||0):9,mv:!!f.s?.mv,sleep:f.sleep,fishing:p?.fish},typeof p?.say?.m==='string'?p.say.m:'')}
   if(me)one(me,pos.x,pos.y,{f:pos.f,d:fishing?1:pos.d,mv:pos.mv,fishing,mood:mood?.m||'',age:mood?t0-mood.at:9},said?.m,true);
   if(goal&&!panel){const u=calm?1:1+Math.sin(t0*6)*.12;g.strokeStyle='#fff8ea';g.lineWidth=4;g.beginPath();g.ellipse(goal.x,goal.y,15*u,9*u,0,0,T);g.stroke();ell(g,goal.x,goal.y,5,3,'#d9604c')}
   L.sort((a,b)=>a[0]-b[0]);for(const e of L)e[1]();
   if(fishing){const{x,y,bite}=fishing,b=calm?0:Math.sin(t0*(bite?22:3))*(bite?6:2),rx=pos.x+pos.f*58;g.strokeStyle='#fffc';g.lineWidth=1.500;g.beginPath();g.moveTo(rx,pos.y-52);g.quadraticCurveTo((rx+x)/2,Math.min(pos.y,y)-24,x,y+b);g.stroke();g.strokeStyle='#ffffffa0';g.lineWidth=2;const w=calm?.5:(t0*(bite?2:.6))%1;g.beginPath();g.ellipse(x,y+4,10+w*20,4+w*8,0,0,T);g.stroke();ell(g,x,y+b,7.500,8.500,LINE);ell(g,x,y+b,6,7,'#e2574c');ell(g,x,y+b+3,6,3.500,'#fff');if(bite)bubble(x,y-20,'！')}
-  if(st>3){const x=1010+(calm?0:Math.sin(t0*.2)*60),y=500+(calm?0:Math.sin(t0*.7)*8);if(seen(x,y,100,230)){ell(g,x+40,y+170,44,12,'#4b5a2830');pic('balloon',x,y,140,false)}}
+  if(st>3){const x=1010+(calm?0:Math.sin(t0*.2)*60),y=500+(calm?0:Math.sin(t0*.7)*8);if(seen(x,y,100,230)){ell(g,x+40,y+170,44,12,'#4b5a2830');pic('balloon',x,y,122,false)}}
   for(const b of bits){g.globalAlpha=clamp(b.l*2,0,1);ell(g,b.x,b.y,b.r||5,b.r||5,b.c)}g.globalAlpha=1;
   if(dark>0){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(38,42,100,${dark})`;g.fillRect(0,0,cv.width,cv.height);g.restore();g.globalAlpha=dark/.44;for(const[x,y,r]of lamps)if(seen(x,y+r,r,r*2))g.drawImage(glowPic,x-r,y-r,r*2,r*2);g.globalAlpha=1}
   for(const f of talk)f();
