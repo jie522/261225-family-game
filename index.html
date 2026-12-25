@@ -135,10 +135,10 @@ const ITEMS={
  h_sofa:{n:'貓耳沙發',buy:150,w:128,deco:1,home:1},
  h_table:{n:'小圓桌',buy:70,w:84,deco:1,home:1},
  h_shelf:{n:'書櫃',buy:130,w:92,deco:1,home:1},
- h_plant:{n:'貓掌盆栽',buy:45,w:54,deco:1,home:1},
- h_lamp:{n:'落地燈',buy:80,w:50,deco:1,home:1,lamp:1},
- h_tv:{n:'電視櫃',buy:220,w:98,deco:1,home:1},
- h_fridge:{n:'貓咪冰箱',buy:180,w:62,deco:1,home:1},
+ h_plant:{n:'貓掌盆栽',buy:45,w:66,deco:1,home:1},
+ h_lamp:{n:'落地燈',buy:80,w:52,deco:1,home:1,lamp:1},
+ h_tv:{n:'電視櫃',buy:220,w:88,deco:1,home:1},
+ h_fridge:{n:'貓咪冰箱',buy:180,w:70,deco:1,home:1},
  h_rug:{n:'貓掌地毯',buy:90,w:156,deco:1,home:1,flat:1},
  h_window:{n:'窗戶',buy:60,w:92,deco:1,home:1,wall:1},
  h_paint:{n:'小魚畫',buy:50,w:72,deco:1,home:1,wall:1},
@@ -222,13 +222,13 @@ const ripe=p=>now-p.at>=need(p);
 const treeFull=i=>now-(S.trees[i]?.at||0)>18e4;
 const family=()=>{const live=others(),ids=new Set(live.map(p=>p.presence.cat)),o=[];
   for(const p of live){const s=soft[p.peer];if(s&&(p.presence.in||null)===home)o.push({id:p.presence.cat,x:s.x,y:s.y,p,s})}
-  if(home){if(home!==me?.id&&!ids.has(home)&&S.cats[home]){const b=Object.values(homeOf(home).f).find(o=>o.k==='h_bed');o.push(b?{id:home,x:b.x,y:b.y-20,z:b.y+1,sleep:true}:{id:home,x:240,y:330,sleep:true})}return o}
+  if(home){if(home!==me?.id&&!ids.has(home)&&S.cats[home]){const b=Object.values(homeOf(home).f).find(o=>o.k==='h_bed');o.push(b?{id:home,x:b.x,y:b.y-29,z:b.y+1,bed:b,sleep:true}:{id:home,x:240,y:330,sleep:true})}return o}
   for(const id in S.cats)if(id!==me?.id&&!ids.has(id))o.push({id,x:S.cats[id].x||800,y:S.cats[id].y||760,sleep:true});
   return o};
 const water=()=>{for(let i=0;i<12;i++){const a=i/12*T+(pos.f>0?0:Math.PI),x=pos.x+Math.cos(a)*80,y=pos.y+Math.sin(a)*80;if(!land(x,y,1.02)&&!(x>755&&x<845&&y>1060&&y<1295))return[x,y]}};
 function action(){
   if(fishing)return fishing.bite?{t:'拉！',pull:1,go:reel}:{t:'等一等',go:reel};
-  if(home){if(edit)return null;if(near(...DOOR,46))return{t:'出門',go:goOut};const f=family().find(o=>near(o.x,o.y,64));if(f)return{t:'送禮',go:()=>open('gift',f.id)};return home===me.id?{t:'佈置',go:()=>{goal=null;setEdit({id:null});toast('按住家具就能拖動',3200)}}:null}
+  if(home){if(edit)return null;if(near(...DOOR,46))return{t:'出門',go:goOut};const f=family().find(o=>near(o.x,o.y,o.bed?84:64));if(f)return{t:'送禮',go:()=>open('gift',f.id)};return home===me.id?{t:'佈置',go:()=>{goal=null;setEdit({id:null});toast('按住家具就能拖動',3200)}}:null}
   if(HOUSES.some(h=>near(...h,50)))return{t:'進屋',go:()=>open('homes')};
   if(near(...SHOP,75))return{t:'商店',go:()=>open('shop')};
   if(near(...BOARD,70))return{t:'島嶼計畫',go:()=>open('fund')};
@@ -336,7 +336,7 @@ let cam={x:800,y:700,s:1},W=0,H=0,down=false;
 const toWorld=e=>({x:(e.clientX-W/2)/cam.s+cam.x,y:(e.clientY-H/2)/cam.s+cam.y});
 // Tapping a thing walks up to it and uses it
 function target(p){
-  if(home){if(Math.abs(p.x-DOOR[0])<52&&p.y>RH-48)return{x:DOOR[0],y:DOOR[1],auto:1};const f=family().find(o=>Math.abs(o.x-p.x)<32&&p.y<o.y+26&&p.y>o.y-95);return f?{x:f.x+(pos.x<f.x?-46:46),y:f.y+(f.sleep?34:4),auto:1}:p}
+  if(home){if(Math.abs(p.x-DOOR[0])<52&&p.y>RH-48)return{x:DOOR[0],y:DOOR[1],auto:1};const f=family().find(o=>Math.abs(o.x-p.x)<32&&p.y<o.y+26&&p.y>o.y-95);return f?{x:f.x+(pos.x<f.x?-46:46),y:f.y+(f.bed?54:f.sleep?34:4),auto:1}:p}
   const hs=HOUSES.find(h=>Math.abs(h[0]-p.x)<88&&p.y<390&&p.y>200);if(hs)return{x:hs[0],y:hs[1],auto:'up'};
   if(Math.abs(p.x-800)<118&&p.y>90&&p.y<350)return{x:800,y:362,auto:'up'};
   if(Math.abs(p.x-BOARD[0])<50&&p.y>500&&p.y<630)return{x:600,y:642,auto:'up'};
@@ -691,7 +691,7 @@ Object.assign(VIEW,{
    Every cat has a room, 480 wide and 640 deep; the back wall ends at y=176. S.homes[cat] = {th: style, f: {id: {k,x,y,f}}}.
    Only its owner arranges it, everybody may visit. */
 const RW=480,RH=640,WALL=176,DOOR=[240,604],HOUSES=[[470,396],[1130,396]];
-const THEMES=[['奶油木屋','#fbeccb','#f3dcae','#d8a469','#c48f55'],['薄荷花園','#d5ecdd','#bfdfcb','#e0bd8b','#cda673'],['粉紅點點','#fbdcd8','#f4c3bd','#ecd2b2','#dcbd98'],['星空夜藍','#7f94c4','#93a7d4','#b98a5e','#a5774c']];
+const THEMES=[['奶油木屋','#fbeccb','#dca86c'],['薄荷花園','#d5ecdd','#dcb581'],['粉紅點點','#fbdcd8','#f3e2c0'],['星空夜藍','#263f66','#b5713c']]; // name, then colours shown until art/room<n>.webp has loaded
 const DEF={th:0,f:{a:{k:'h_bed',x:112,y:262},b:{k:'h_rug',x:250,y:420},c:{k:'h_window',x:300,y:134}}};
 const homeOf=id=>{const h=S.homes[id]||DEF,f={};for(const i in h.f||{}){const o=h.f[i];if(ITEMS[o?.k]&&isFinite(o.x)&&isFinite(o.y))f[i]=o}return{th:THEMES[h.th]?h.th:0,f}};
 const wide=o=>ITEMS[o.k].w||66,high=o=>{const a=art(o.k);return a?wide(o)*a.naturalHeight/a.naturalWidth:60};
@@ -716,21 +716,15 @@ function grab(e){const p=toWorld(e),h=homeOf(home),lvl=o=>ITEMS[o.k].flat?-1:o.y
   edit={id:id||null};if(id){const o=h.f[id];edit.drag={dx:o.x-p.x,dy:o.y-p.y,o:{...o}};beep(560)}pick()}
 function drop(){const d=edit?.drag;if(!d)return;edit.drag=null;const h=myHome(),o=h.f[edit.id];if(o&&(o.x!==d.o.x||o.y!==d.o.y)){h.f[edit.id]=d.o;homeSave(h);beep(420)}}
 let roomPic=null;
-function roomBack(th){const id=th+'/'+q;if(roomPic?.id===id)return roomPic;const c=roomPic=sheet(RW*q,RH*q),k=c.getContext('2d'),[,w1,w2,f1,f2]=THEMES[th];c.id=id;k.scale(q,q);
-  let v=k.createLinearGradient(0,0,0,WALL);v.addColorStop(0,w2);v.addColorStop(.35,w1);v.addColorStop(1,w1);k.fillStyle=v;k.fillRect(0,0,RW,WALL);k.save();k.beginPath();k.rect(0,0,RW,WALL);k.clip();
-  if(th===0)for(let x=0;x<RW;x+=40){k.fillStyle=w2+'90';k.fillRect(x,0,20,WALL)}
-  if(th===1)for(let y=0;y<6;y++)for(let x=0;x<13;x++){const a=x*40+(y%2)*20,b=y*32+14;for(const s of[-1,1]){k.save();k.translate(a,b);k.rotate(s*.7);ell(k,0,-6,3,7,'#a3cdb2');k.restore()}ell(k,a,b-9,3,3,'#fff6e6')}
-  if(th===2)for(let y=0;y<6;y++)for(let x=0;x<13;x++)ell(k,x*40+(y%2)*20,y*32+14,5,5,'#fff1ee');
-  if(th===3)for(let i=0;i<70;i++){const a=i*97.3%RW,b=i*53.7%WALL,s=1+i%3*.7;ell(k,a,b,s,s,i%4?'#fff6cf':'#ffe28f')}
-  k.restore();const plank=26;for(let j=0,y=WALL;y<RH;j++,y+=plank){k.fillStyle=j%2?f1:f2;k.globalAlpha=1;k.fillRect(0,y,RW,plank);k.fillStyle=f1;k.globalAlpha=.55;k.fillRect(0,y,RW,plank);k.globalAlpha=1;k.strokeStyle='#6b3f2438';k.lineWidth=1.500;k.beginPath();k.moveTo(0,y);k.lineTo(RW,y);for(let x=(j*137)%150-10;x<RW;x+=150){k.moveTo(x,y);k.lineTo(x,y+plank)}k.stroke();k.strokeStyle='#6b3f2418';for(let i=0;i<5;i++){const x=(i*113+j*71)%RW;k.beginPath();k.moveTo(x,y+9+i%3*4);k.lineTo(x+34,y+9+i%3*4);k.stroke()}}
-  v=k.createLinearGradient(0,WALL,0,WALL+46);v.addColorStop(0,'#5a341f55');v.addColorStop(1,'#5a341f00');k.fillStyle=v;k.fillRect(0,WALL,RW,46);
-  rr(k,-4,WALL-13,RW+8,16,3,LINE);rr(k,-4,WALL-11,RW+8,11,2,'#fff6e6');
-  for(const[x,s]of[[0,1],[RW,-1]]){v=k.createLinearGradient(x,0,x+s*30,0);v.addColorStop(0,'#5a341f38');v.addColorStop(1,'#5a341f00');k.fillStyle=v;k.fillRect(s>0?0:RW-30,0,30,RH)}
+function roomBack(th){const a=art('room'+th),id=th+'/'+q+!!a;if(roomPic?.id===id)return roomPic;const c=roomPic=sheet(RW*q,RH*q),k=c.getContext('2d'),[,wall,floor]=THEMES[th];c.id=id;k.scale(q,q);k.imageSmoothingQuality='high';
+  if(a)k.drawImage(a,0,0,RW,RH);else{k.fillStyle=wall;k.fillRect(0,0,RW,WALL);k.fillStyle=floor;k.fillRect(0,WALL,RW,RH-WALL)}
   rr(k,DOOR[0]-44,RH-38,88,34,10,LINE);rr(k,DOOR[0]-42,RH-36,84,30,9,'#e88d7f');k.strokeStyle='#fff1e2';k.lineWidth=1.500;k.beginPath();k.roundRect(DOOR[0]-37,RH-31,74,20,6);k.stroke();k.fillStyle='#fffaf0';k.font='15px Huninn,"PingFang TC",sans-serif';k.textAlign='center';k.fillText('出門',DOOR[0],RH-16);return c}
 function drawHome(L,lamps){const h=homeOf(home);rr(g,-14,-14,RW+28,RH+28,20,'#7d5236');rr(g,-10,-10,RW+20,RH+20,16,'#c08c58');g.drawImage(roomBack(h.th),0,0,RW,RH);
   for(const i in h.f){const o=edit?.drag&&edit.id===i?edit.drag.o:h.f[i],it=ITEMS[o.k],w=wide(o),y=it.wall?1:it.flat?2+o.y/1e3:o.y;if(it.lamp)lamps.push([o.x,o.y-high(o)*.72,130]);
     L.push([y,()=>{g.save();g.translate(o.x,o.y);if(o.f)g.scale(-1,1);const up=edit?.drag&&edit.id===i?6:0;pic(o.k,0,3-up,w,!it.wall&&!it.flat);g.restore();
-      if(edit?.id===i){const b=high(o);g.setLineDash([8,6]);g.lineWidth=5;g.strokeStyle='#4a3428';g.beginPath();g.roundRect(o.x-w/2-6,o.y-b-4,w+12,b+14,12);g.stroke();g.lineWidth=2.500;g.strokeStyle='#ffe28f';g.stroke();g.setLineDash([])}}])}}
+      if(edit?.id===i){const b=high(o);g.setLineDash([8,6]);g.lineWidth=5;g.strokeStyle='#4a3428';g.beginPath();g.roundRect(o.x-w/2-6,o.y-b-4,w+12,b+14,12);g.stroke();g.lineWidth=2.500;g.strokeStyle='#ffe28f';g.stroke();g.setLineDash([])}}])}
+  // someone asleep is tucked in: the blanket is drawn again on top
+  const b=family().find(f=>f.bed)?.bed,a=b&&art(b.k);if(a)L.push([b.y+1.500,()=>{const w=wide(b),t=high(b),cut=.44;g.save();g.translate(b.x,b.y+3);if(b.f)g.scale(-1,1);g.drawImage(a,0,a.naturalHeight*cut,a.naturalWidth,a.naturalHeight*(1-cut),-w/2,-t*(1-cut),w,t*(1-cut));g.restore()}])}
 $('eAdd').onclick=()=>open('furn');$('eDone').onclick=()=>{setEdit(null);toast('佈置好了')};
 $('eFlip').onclick=()=>{const h=myHome(),o=h.f[edit?.id];if(o){if(o.f)delete o.f;else o.f=1;homeSave(h)}};
 $('eTake').onclick=()=>{const h=myHome(),o=h.f[edit?.id];if(!o)return;delete h.f[edit.id];give(o.k,1);homeSave(h);edit={id:null};pick();save();toast(`${ITEMS[o.k].n}收進背包`)};

@@ -40,7 +40,7 @@ Use the attached character sheet as the exact reference. Create a walk cycle spr
 ```
 
 ## 房間和家具
-家具現在是程式畫的，照順序產這 3 種圖就能換成同一種畫風。每張都附上房子或貓跳台的圖當參考。
+這 13 種家具和 4 種房間都換好了。想要新的家具或房間時，改掉裡面的東西再產，附上房子或貓跳台的圖當參考。
 
 ### 地上的家具（一張 9 個）
 ```
@@ -55,5 +55,5 @@ Using the attached image as the style reference, create a game item sheet with e
 ### 空房間（一次一張）
 把 `[ ]` 換掉可以產不同風格，例如 `mint green wallpaper with small leaves, light oak floor`、`pale pink wallpaper with white dots, cream wood floor`、`night blue wallpaper with golden stars, warm brown wood floor`。
 ```
-Using the attached image as the style reference, create the background of an empty cozy room for a game: [cream striped wallpaper, honey-colored wood floor]. Seen straight from the front and slightly from above. The back wall fills exactly the top quarter of the picture, ending in a white baseboard that is one perfectly straight horizontal line. The wooden floor fills everything below it, down to the bottom edge, with horizontal planks. No side walls, no ceiling, no perspective lines. Completely empty: no furniture, no window, no door, no rug, no characters. Soft even light. No text. Aspect ratio 3:4.
+Using the attached image as the style reference, create the background of an empty cozy room for a game: [cream striped wallpaper, honey-colored wood floor]. Seen straight from the front and slightly from above. The back wall fills exactly the top 28 percent of the picture, ending in a white baseboard that is one perfectly straight horizontal line. The wooden floor fills everything below it, down to the bottom edge, with horizontal planks. No side walls, no ceiling, no perspective lines. Completely empty: no furniture, no window, no door, no rug, no characters. Soft even light. No text. Aspect ratio 3:4.
 ```
