@@ -507,7 +507,7 @@ const SCENE=[['tree_teal',610,262,120],['tree',985,252,128],['tree_teal',238,690
 const seen=(x,y,w,h)=>{const a=W/2/cam.s+w,b=H/2/cam.s;return Math.abs(x-cam.x)<a&&y>cam.y-b&&y-h<cam.y+b};
 
 function draw(){
-  const h=hour(),dark=h<5||h>=20?.44:h<7?.44*(7-h)/2:h>=17?.44*(h-17)/3:0,st=stage(),z=cam.s*cam.r;
+  const h=hour(),dark=h<5||h>=20?1:h<6.500?(6.500-h)/1.500:h>=18?(h-18)/2:0,st=stage(),z=cam.s*cam.r;
   g.setTransform(1,0,0,1,0,0);g.fillStyle=SEA;g.fillRect(0,0,cv.width,cv.height);
   const ex=Math.round(cv.width/2-cam.x*z),ey=Math.round(cv.height/2-cam.y*z),bx=Math.round(ex+OX*z),by=Math.round(ey+OY*z);
   if(Math.abs(q-z)<.001)g.drawImage(base,bx,by);else g.drawImage(base,bx,by,OW*z,OH*z);
@@ -537,7 +537,8 @@ function draw(){
   if(fishing){const{x,y,bite}=fishing,b=calm?0:Math.sin(t0*(bite?22:3))*(bite?6:2),rx=pos.x+pos.f*58;g.strokeStyle='#fffc';g.lineWidth=1.500;g.beginPath();g.moveTo(rx,pos.y-52);g.quadraticCurveTo((rx+x)/2,Math.min(pos.y,y)-24,x,y+b);g.stroke();g.strokeStyle='#ffffffa0';g.lineWidth=2;const w=calm?.5:(t0*(bite?2:.6))%1;g.beginPath();g.ellipse(x,y+4,10+w*20,4+w*8,0,0,T);g.stroke();ell(g,x,y+b,7.500,8.500,LINE);ell(g,x,y+b,6,7,'#e2574c');ell(g,x,y+b+3,6,3.500,'#fff');if(bite)bubble(x,y-20,'！')}
   if(st>3){const x=1010+(calm?0:Math.sin(t0*.2)*60),y=500+(calm?0:Math.sin(t0*.7)*8);if(seen(x,y,100,230)){ell(g,x+40,y+170,44,12,'#4b5a2830');pic('balloon',x,y,122,false)}}
   for(const b of bits){g.globalAlpha=clamp(b.l*2,0,1);ell(g,b.x,b.y,b.r||5,b.r||5,b.c)}g.globalAlpha=1;
-  if(dark>0){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(38,42,100,${dark})`;g.fillRect(0,0,cv.width,cv.height);g.restore();g.globalAlpha=dark/.44;for(const[x,y,r]of lamps)if(seen(x,y+r,r,r*2))g.drawImage(glowPic,x-r,y-r,r*2,r*2);g.globalAlpha=1}
+  if(dark>0){g.save();g.setTransform(1,0,0,1,0,0);// tints the colours instead of covering them, so night stays bright and clear
+    g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${255-49*dark|0},${255-47*dark|0},${255-9*dark|0})`;g.fillRect(0,0,cv.width,cv.height);g.restore();g.globalAlpha=dark*.85;for(const[x,y,r]of lamps)if(seen(x,y+r,r,r*2))g.drawImage(glowPic,x-r,y-r,r*2,r*2);g.globalAlpha=1}
   for(const f of talk)f();
   g.setTransform(cam.r,0,0,cam.r,0,0);for(const f of flakes){const w=9*f.s;g.drawImage(petal,((f.x+Math.sin(t0*.5+f.s*9)*.03+t0*.008)%1)*W,((f.y+t0*.03*f.s)%1)*H,w,w)}
 }
