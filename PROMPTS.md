@@ -38,3 +38,22 @@ Use the attached character sheet as the exact template. Keep the same cat, the s
 ```
 Use the attached character sheet as the exact reference. Create a walk cycle sprite sheet of the same cat in the same clothes, walking to the left, side view: 4 columns x 2 rows, 8 frames, same scale, same head position and same ground line in every frame, arms and legs swinging, tail swaying. Large open round eyes, no glasses. Keep the outfit, colors and line style identical. Plain solid magenta background (#FF00FF), no cast shadow, no text, no grid lines. Aspect ratio 2:1.
 ```
+
+## 房間和家具
+家具現在是程式畫的，照順序產這 3 種圖就能換成同一種畫風。每張都附上房子或貓跳台的圖當參考。
+
+### 地上的家具（一張 9 個）
+```
+Using the attached image as the style reference, create a game item sheet with exactly 9 separate pieces of cat-themed furniture in a 3 x 3 grid, in this order. Row 1: a cozy single bed with a wooden cat-ear headboard and pink paw-print blanket seen from the foot end, a mint green sofa with cat ears and a small cushion, a small round wooden table with a cup of cocoa. Row 2: a wooden bookcase with cat ears full of books and small toys, a leafy potted plant in a terracotta pot with a paw print, a standing floor lamp with a cat-ear lampshade. Row 3: a small retro television with cat ears on a wooden cabinet, a mint blue fridge with cat ears and a cute face, an oval pink rug with a big paw print lying flat on the floor. Each one is seen straight from the front and slightly from above, soft light from the upper left, centered in its own cell with wide empty space around it. They must not touch each other. Plain solid magenta background (#FF00FF), no cast shadow, no text, no grid lines. Aspect ratio 1:1.
+```
+
+### 牆上的裝飾（一張 4 個）
+```
+Using the attached image as the style reference, create a game item sheet with exactly 4 separate wall decorations in a 2 x 2 grid, in this order. Row 1: a wooden window with open cream curtains and a sunny meadow outside, a framed painting of an orange fish. Row 2: a round orange cat-face wall clock with cat ears, a string of colorful pastel bunting flags. Each one is seen perfectly flat from the front, centered in its own cell with wide empty space around it. They must not touch each other. Plain solid magenta background (#FF00FF), no cast shadow, no text, no numbers, no grid lines. Aspect ratio 1:1.
+```
+
+### 空房間（一次一張）
+把 `[ ]` 換掉可以產不同風格，例如 `mint green wallpaper with small leaves, light oak floor`、`pale pink wallpaper with white dots, cream wood floor`、`night blue wallpaper with golden stars, warm brown wood floor`。
+```
+Using the attached image as the style reference, create the background of an empty cozy room for a game: [cream striped wallpaper, honey-colored wood floor]. Seen straight from the front and slightly from above. The back wall fills exactly the top quarter of the picture, ending in a white baseboard that is one perfectly straight horizontal line. The wooden floor fills everything below it, down to the bottom edge, with horizontal planks. No side walls, no ceiling, no perspective lines. Completely empty: no furniture, no window, no door, no rug, no characters. Soft even light. No text. Aspect ratio 3:4.
+```
