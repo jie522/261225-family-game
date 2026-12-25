@@ -77,6 +77,7 @@ Using the attached image as the style reference, create one sheet of 9 separate 
 ```
 
 ## 料理和寶物（一張 10 個）
+10 張都換好了，不用再產。想重畫時再用這段，附上村莊那張圖當參考。
 ```
 Using the attached image as the style reference, create one sheet of 10 separate cozy game item icons in a clean grid, 4 columns by 3 rows, last two cells empty. Order, left to right, top to bottom: a brown coconut with an open white half, a whole grilled fish on a wooden skewer with a lemon wedge, a round apple pie with a lattice crust on a plate, a bowl of tomato soup with a basil leaf, two scoops of coconut ice cream in a coconut shell with a peach slice, a blue pot of seafood stew, a slice of pumpkin pie with cream, an old golden coin with a square hole and no writing, a spiral ammonite fossil in stone, a sparkling blue sapphire. Same soft painted style, same brown outline and same upper-left light on every icon. Each icon centered in its cell with wide empty space around it. Plain solid magenta background (#FF00FF), no cast shadows, no text, no grid lines. Aspect ratio 4:3.
 ```
