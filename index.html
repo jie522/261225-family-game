@@ -150,13 +150,13 @@ const ITEMS={
  h_paint:{n:'小魚畫',buy:50,w:72,deco:1,home:1,wall:1},
  h_clock:{n:'貓咪時鐘',buy:55,w:50,deco:1,home:1,wall:1},
  h_flags:{n:'彩色掛旗',buy:40,w:140,deco:1,home:1,wall:1},
- d_lantern:{n:'紅燈籠',buy:80,w:46,deco:1,lamp:1,fest:1},
+ d_lantern:{n:'紅燈籠',buy:80,w:74,deco:1,lamp:1,fest:1},
  d_kumquat:{n:'金桔樹',buy:120,w:66,deco:1,fest:1},
  d_lucky:{n:'招財貓',buy:188,w:62,deco:1,fest:1},
- d_lion:{n:'小舞獅',buy:168,w:76,deco:1,fest:1},
+ d_lion:{n:'小舞獅',buy:168,w:72,deco:1,fest:1},
  d_drum:{n:'過年大鼓',buy:128,w:66,deco:1,fest:1},
- d_cracker:{n:'大鞭炮',buy:66,w:36,deco:1,fest:1},
- h_couplet:{n:'貓咪春聯',buy:66,w:92,deco:1,home:1,wall:1,fest:1}
+ d_cracker:{n:'大鞭炮',buy:66,w:62,deco:1,fest:1},
+ h_couplet:{n:'貓咪春聯',buy:66,w:122,deco:1,home:1,wall:1,fest:1}
 };
 for(const k in ITEMS)ITEMS[k].src=ART[k];
 const FURS=['橘虎斑','三花','白貓','灰虎斑','賓士','暹羅','藍貓','黑貓','奶茶','棕虎斑','薰衣草','全橘'];
@@ -782,7 +782,7 @@ const thump=()=>{if(!sound||!ac)return;try{const o=ac.createOscillator(),v=ac.cr
 function launch(){if(t0-lastFw<.45)return;lastFw=t0;const f=myFw={n:uid(),k:Math.floor(Math.random()*20)};boom(pos.x+pos.f*26,pos.y,f.k);beep(700,900);share();setTimeout(()=>{if(myFw===f){myFw=null;share()}},2500)}
 function fireworks(){sky=sky.filter(f=>t0-f.t<2.500);
   // the sky darkens a little while they burn
-  dusk+=((sky.length?.42:0)-dusk)*.05;if(dusk>.01){g.fillStyle=`rgba(28,34,84,${dusk})`;g.fillRect(cam.x-W/cam.s,cam.y-H/cam.s,W/cam.s*2,H/cam.s*2)}else dusk=0;
+  dusk+=((sky.length?.3:0)-dusk)*.05;if(dusk>.01){g.fillStyle=`rgba(28,34,84,${dusk})`;g.fillRect(cam.x-W/cam.s,cam.y-H/cam.s,W/cam.s*2,H/cam.s*2)}else dusk=0;
   for(const f of sky){const a=t0-f.t,up=.75,top=f.y-250;
     if(a<up){const u=a/up,y=f.y-30-(220)*(1-(1-u)**2);g.strokeStyle='#ffe9b8';g.lineWidth=3;g.beginPath();g.moveTo(f.x,y+20*(1-u)+6);g.lineTo(f.x,y);g.stroke();continue}
     if(!f.on){f.on=1;if(!home&&!G)thump()}
@@ -805,7 +805,7 @@ function arch(f){const id=f.id+f.year+q;let c=archPic.get(id);if(!c){archPic.cle
   if(f.id==='ny')for(let i=0;i<11;i++){const u=i/10,x=800-66+132*u,y=500-94+Math.sin(u*Math.PI)*15,on=calm||Math.sin(t0*3+i*1.700)>-.3;ell(g,x,y,on?4.500:3.500,on?5.500:4.500,on?['#ffe28f','#ff9d8e','#a5e0ff'][i%3]:'#b9a58c')}}
 const GLOW=[[648,520],[952,520],[648,742],[952,742]];
 function festDraw(add,lamps){const f=fest();if(!f)return;add(500,800,110,160,()=>arch(f));lamps.push([800,430,110]);
-  if(f.id==='cny')for(const[x,y]of GLOW){add(y+1,x,40,120,()=>pic('d_lantern',x,y,46));lamps.push([x,y-56,100])}}
+  if(f.id==='cny')for(const[x,y]of GLOW){const s=x<800?1:-1;add(y+1,x,50,120,()=>{g.save();g.translate(x,y);g.scale(s,1);pic('d_lantern',0,0,80);g.restore()});lamps.push([x+s*11,y-54,100])}}
 
 function startCount(){early=performance.now()+10400;share()}
 let cdShare=null;

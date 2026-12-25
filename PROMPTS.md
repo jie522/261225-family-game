@@ -59,7 +59,7 @@ Using the attached image as the style reference, create the background of an emp
 ```
 
 ## 節日擺飾（一張 9 個）
-現在是程式畫的。附上貓跳台或大毛線球的圖當參考。春聯上的字由程式寫，圖裡不要有字。
+9 個都換好了。想要別的節日擺飾時，改掉裡面的東西再產，附上貓跳台或大毛線球的圖當參考。春聯上的字由程式寫，圖裡不要有字。
 ```
 Using the attached image as the style reference, create a game item sheet with exactly 9 separate cat-themed Lunar New Year items in a 3 x 3 grid, in this order. Row 1: a pink gift box with a big yellow bow, a closed red envelope with a golden paw-print seal, a round red paper lantern hanging on a short wooden stand. Row 2: a small round kumquat tree full of orange fruit in a red pot, a white lucky cat statue with one raised paw and a golden bell, a cute red and gold lion-dance head with big eyes. Row 3: a red festival drum with a cream drumhead and golden studs on short wooden legs, a hanging string of red firecrackers on a wooden stand, a pair of blank vertical red paper strips with a blank red diamond paper between them. Each one is seen straight from the front, soft light from the upper left, centered in its own cell with wide empty space around it. They must not touch each other. Plain solid magenta background (#FF00FF), no cast shadow, absolutely no text or letters, no grid lines. Aspect ratio 1:1.
 ```
