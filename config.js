@@ -1,8 +1,13 @@
 // 喵喵島設定檔。設定方法請看 README.md。
 window.MEOW = {
-  // 貼上 Firebase 的設定。留 null 就是單機模式。
-  // 例：{ apiKey: "...", databaseURL: "https://xxx.firebasedatabase.app", projectId: "..." }
-  firebase: null,
+  // Firebase 的網頁設定（可以公開）。改成 null 就是單機模式。小島密碼不要寫在這裡。
+  firebase: {
+    apiKey: "AIzaSyBUlAATRpKNTozS7cIXMXseJFUM_ar3da4",
+    authDomain: "family-game-bb84b.firebaseapp.com",
+    databaseURL: "https://family-game-bb84b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "family-game-bb84b",
+    appId: "1:718794776360:web:f1c6ec22f3fd8181c8fa1d"
+  },
 
   // 開場背景
   cover: "art/village.webp",
