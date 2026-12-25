@@ -69,3 +69,14 @@ Using the attached image as the style reference, create a game item sheet with e
 ```
 Using the attached image as the style reference, create one sheet of 11 separate cozy game item icons in a clean grid, 4 columns by 3 rows, last cell empty. Order, left to right, top to bottom: pink scallop shell, orange starfish, cream spiral conch shell, pink coral branch on a small rock, open blue shell with a large pearl, white butterfly seen from above, yellow swallowtail butterfly seen from above, red ladybug seen from above, blue-green dragonfly seen from above, firefly with a glowing yellow tail, brown rhinoceros beetle seen from above. Same soft painted style, same brown outline and same upper-left light on every icon. Each icon centered in its cell with wide empty space around it. Plain solid magenta background (#FF00FF), no cast shadows, no text, no grid lines. Aspect ratio 4:3.
 ```
+
+## 新島的景物（一張 9 個）
+這些現在是程式畫的，換成手繪圖會更精緻。產圖時附上村莊那張圖當參考。
+```
+Using the attached image as the style reference, create one sheet of 9 separate cozy island scenery sprites in a clean 3 by 3 grid. Row 1: a tall coconut palm tree with a slightly curved trunk and no coconuts, a cluster of three red mushrooms with cream spots, a short fallen mossy log seen from the side. Row 2: a round campfire with a ring of stones and crossed logs and warm flames, a small mossy stone garden lantern with a glowing window, a coral and cream striped beach parasol standing over a rolled beach mat. Row 3: a small cream canvas camping tent with coral trim and a fish-tail bow on top, a rounded grey boulder with moss, a wooden signpost with a blank board. Same soft painted style, same brown outline, same slightly-from-above view and same upper-left light on every sprite. Each one centered in its own cell with wide empty space around it, not touching each other. Plain solid magenta background (#FF00FF), no cast shadows, absolutely no text or letters, no grid lines. Aspect ratio 1:1.
+```
+
+## 料理和寶物（一張 10 個）
+```
+Using the attached image as the style reference, create one sheet of 10 separate cozy game item icons in a clean grid, 4 columns by 3 rows, last two cells empty. Order, left to right, top to bottom: a brown coconut with an open white half, a whole grilled fish on a wooden skewer with a lemon wedge, a round apple pie with a lattice crust on a plate, a bowl of tomato soup with a basil leaf, two scoops of coconut ice cream in a coconut shell with a peach slice, a blue pot of seafood stew, a slice of pumpkin pie with cream, an old golden coin with a square hole and no writing, a spiral ammonite fossil in stone, a sparkling blue sapphire. Same soft painted style, same brown outline and same upper-left light on every icon. Each icon centered in its cell with wide empty space around it. Plain solid magenta background (#FF00FF), no cast shadows, no text, no grid lines. Aspect ratio 4:3.
+```
