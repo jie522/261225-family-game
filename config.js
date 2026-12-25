@@ -12,20 +12,13 @@ window.MEOW = {
   // 開場背景
   cover: "art/village.webp",
 
-  // 道具、建築的圖。檔案放進 art/，代號列在 PROMPTS.md。沒寫的會用內建圖。
-  art: {
-    bream: "art/fish.webp",
-    radish: "art/carrot.webp",
-    d_chair: "art/chair.webp",
-    d_yarn: "art/yarn.webp",
-    shop: "art/shop.webp",
-    rod: "art/rod.webp",
-    can: "art/can.webp",
-    coin: "art/coin.webp"
-  },
+  // 圖片都在 art/，檔名就是代號（代號列在 PROMPTS.md）。
+  // 換圖最簡單的方法是用同樣檔名蓋掉。要用別的檔名才需要寫在這裡，例：apple: "art/my-apple.png"
+  art: {},
 
-  // 可選的特別角色。side 要面向左邊。順序不要更動，新角色加在最後。
+  // 排在最前面的家人造型。數字是第幾個選項，從 0 開始：fur 毛色、cloth 衣服、eye 眼睛、acc 配件。
+  // 順序不要更動，新的加在最後。
   skins: [
-    { name: "圍裙爸爸", front: "art/dad_front.webp", side: "art/dad_side.webp", back: "art/dad_back.webp" }
+    { name: "圍裙爸爸", look: { fur: 0, cloth: 3, eye: 2, acc: 2 } }
   ]
 };

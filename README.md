@@ -34,14 +34,14 @@ GitHub 專案的 **Settings → Pages**，Source 選 **Deploy from a branch**，
 - 貓咪名字建議用暱稱，不要用本名。
 
 ## 換成自己的圖
-圖片放進 `art/`，再到 `config.js` 填檔名。產圖 prompt 和道具代號在 `PROMPTS.md`。
+圖片去背後存成 `代號.webp`，蓋掉 `art/` 裡同名的檔案就好。產圖 prompt 和代號在 `PROMPTS.md`。
 
 ## 檔案
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 遊戲本體 |
 | `config.js` | Firebase 設定、自訂圖片和角色 |
-| `art/` | Gemini 產的圖（已去背） |
+| `art/` | 所有圖片：Gemini 產的圖，以及由它們衍生的毛色、衣服和道具 |
 | `net.js` | 小島密碼和多人連線 |
 | `database.rules.json` | Firebase 資料庫規則 |
 | `vendor/` | Firebase 12.0.0 程式庫（Apache-2.0） |
