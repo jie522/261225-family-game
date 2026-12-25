@@ -58,6 +58,11 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 .dex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
 .dex img{width:46px;height:46px}.dex .no img{filter:brightness(0);opacity:.2}
 #left{gap:6px}#left button{padding:8px 12px}
+#todo{position:absolute;left:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#left #todo button{min-height:44px;padding:4px 12px;display:flex;align-items:center;gap:6px;white-space:nowrap;border-radius:22px;font-variant-numeric:tabular-nums}#todo img{width:28px;height:28px;object-fit:contain}
+#cd{position:fixed;left:0;right:0;top:20%;text-align:center;pointer-events:none;font-size:150px;line-height:1.1;color:#ffe28f;-webkit-text-stroke:12px #4a3428;paint-order:stroke fill;animation:pop .5s}#cd.yay{font-size:min(17vw,96px)}
+@keyframes pop{from{transform:scale(1.6);opacity:0}}@media(prefers-reduced-motion:reduce){#cd{animation:none!important}}
+.box{display:block;margin:6px auto;padding:14px 30px;background:var(--red);color:#fff;font-size:22px}.box img{display:block;width:120px;height:120px;margin:0 auto 4px}
 #ebar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px;width:max-content;max-width:calc(100% - 16px)}#ebar button{border:3px solid var(--wood);box-shadow:0 4px 0 #0002;min-height:56px;padding:8px 13px;white-space:nowrap}#ebar button:not(.main){background:var(--paper)}
 #gbar{position:fixed;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;pointer-events:none}#gbar>*{pointer-events:auto}#gScore{font-size:22px;line-height:32px}#gMates{white-space:normal;order:9;min-height:0;pointer-events:none}
 #gTime{min-width:58px;text-align:center;font-size:22px;line-height:32px}
@@ -73,10 +78,11 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
   <span class="pill" id="coins"></span><span class="pill" id="on"></span><span id="gap"></span>
   <button class="pill" id="snd">音效：開</button><claude-share></claude-share>
 </div>
-<div id="left" hidden><button id="bBag">背包</button><button id="bSay">表情</button><button id="bGame">遊戲</button></div>
+<div id="left" hidden><div id="todo"></div><button id="bBag">背包</button><button id="bSay">表情</button><button id="bGame">遊戲</button></div>
 <div id="ebar" hidden><button id="eAdd">家具</button><button id="eFlip">翻面</button><button id="eTake">收起來</button><button class="main" id="eDone">完成</button></div>
 <div id="gbar" hidden><span class="pill" id="gTime"></span><span class="pill" id="gScore"></span><span style="flex:1"></span><button class="pill" id="gQuit">離開</button><span class="pill" id="gMates" hidden></span></div>
 <button id="act" hidden></button>
+<div id="cd" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <section class="sheet" id="panel"></section>
 <section class="sheet" id="gate" hidden></section>
@@ -143,7 +149,14 @@ const ITEMS={
  h_window:{n:'窗戶',buy:60,w:92,deco:1,home:1,wall:1},
  h_paint:{n:'小魚畫',buy:50,w:72,deco:1,home:1,wall:1},
  h_clock:{n:'貓咪時鐘',buy:55,w:50,deco:1,home:1,wall:1},
- h_flags:{n:'彩色掛旗',buy:40,w:140,deco:1,home:1,wall:1}
+ h_flags:{n:'彩色掛旗',buy:40,w:140,deco:1,home:1,wall:1},
+ d_lantern:{n:'紅燈籠',buy:80,w:46,deco:1,lamp:1,fest:1},
+ d_kumquat:{n:'金桔樹',buy:120,w:66,deco:1,fest:1},
+ d_lucky:{n:'招財貓',buy:188,w:62,deco:1,fest:1},
+ d_lion:{n:'小舞獅',buy:168,w:76,deco:1,fest:1},
+ d_drum:{n:'過年大鼓',buy:128,w:66,deco:1,fest:1},
+ d_cracker:{n:'大鞭炮',buy:66,w:36,deco:1,fest:1},
+ h_couplet:{n:'貓咪春聯',buy:66,w:92,deco:1,home:1,wall:1,fest:1}
 };
 for(const k in ITEMS)ITEMS[k].src=ART[k];
 const FURS=['橘虎斑','三花','白貓','灰虎斑','賓士','暹羅','藍貓','黑貓','奶茶','棕虎斑','薰衣草','全橘'];
@@ -178,7 +191,8 @@ const total=()=>Object.values(S.fund).reduce((a,f)=>a+(+f.total||0),0);
 const stage=()=>{const t=total();let n=0;while(n<STAGES.length&&t>=STAGES[n][1])n++;return n};
 const bag=k=>me?.bag?.[k]||0;
 const day=()=>{const d=new Date;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const hour=()=>{const d=new Date;return d.getHours()+d.getMinutes()/60};
+const tryDay=Date.parse(new URLSearchParams(location.search).get('day')),shift=isFinite(tryDay)?tryDay-Date.now():0,fnow=()=>Date.now()+shift;
+const hour=()=>{const d=new Date(fnow());return d.getHours()+d.getMinutes()/60};
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 let lastWarn=0;
 const bad=e=>{console.warn(e);if(Date.now()-lastWarn>8000){lastWarn=Date.now();toast('沒有存成功。請確認網路。',5000)}};
@@ -199,7 +213,7 @@ function soloStore(){
 }
 const save=()=>{if(me){const at=home?out:pos;me.x=Math.round(at.x);me.y=Math.round(at.y);const{id,...d}=me;store.put('cats',id,structuredClone(d))}};
 const give=(k,n)=>{me.bag[k]=bag(k)+n;if(me.bag[k]<=0)delete me.bag[k];if(n>0)me.dex[k]=1};
-const share=()=>room?.presence({cat:me?.id??null,x:Math.round(pos.x),y:Math.round(pos.y),f:pos.f,d:pos.d,mv:pos.mv,fish:!!fishing,say:said,mood:mood&&{m:mood.m,n:mood.n},play:me&&myPlay(),in:me&&home}).catch(()=>{});
+const share=()=>room?.presence({cat:me?.id??null,x:Math.round(pos.x),y:Math.round(pos.y),f:pos.f,d:pos.d,mv:pos.mv,fish:!!fishing,say:said,mood:mood&&{m:mood.m,n:mood.n},play:me&&myPlay(),in:me&&home,fw:me&&myFw,cd:me&&cdShare}).catch(()=>{});
 const others=()=>peers.filter(p=>!p.sameTab&&typeof p.presence?.cat==='string'&&S.cats[p.presence.cat]);
 function claim(){
   if(!me)return;
@@ -244,7 +258,7 @@ function action(){
   const w=water();if(w)return{t:'釣魚',go:()=>{goal=null;fishing={x:w[0],y:w[1],at:performance.now()+rand(1500,4200)};if(w[0]!==pos.x)pos.f=w[0]>pos.x?1:-1;beep(300);share()}};
   const k=Object.keys(S.decor).find(i=>near(S.decor[i].x,S.decor[i].y,50)&&ITEMS[S.decor[i].k]);
   if(k)return{t:'收起來',go:()=>{const it=S.decor[k].k;store.del('decor',k);give(it,1);toast(`${ITEMS[it].n}收進背包`);save()}};
-  return null}
+  return fest()?{t:'放煙火',go:launch}:null}
 function reel(){
   const b=fishing.bite;if(!b&&performance.now()<fishing.at-1200&&!fishing.early){fishing.early=1;toast('看到「拉！」再按');return}
   const f=fishing;fishing=null;
@@ -277,7 +291,7 @@ const VIEW={
  shop(){const[w,n]=wish(),done=me.wish===day(),sell=Object.keys(me.bag).filter(k=>ITEMS[k]?.p),r=ITEMS[w].p*n*2+20;
   return head('喵喵商店')+`<p>你有 ${me.coins} 魚幣</p><h3>店長今天想要</h3>${row(w,done?'今天謝謝你！明天再來。':`${n} 個，酬勞 ${r} 魚幣（你有 ${bag(w)} 個）`,done?'':btn('wish',r,'交給店長',bag(w)<n))}
   <h3>賣東西</h3>${sell.length?sell.map(k=>row(k,`×${me.bag[k]}，一個 ${ITEMS[k].p}`,btn('sell',k,`全賣 ${ITEMS[k].p*me.bag[k]}`))).join(''):'<p>沒有可以賣的東西。</p>'}
-  <h3>買東西</h3>${Object.keys(ITEMS).filter(k=>ITEMS[k].buy).map(k=>row(k,ITEMS[k].crop?`${ITEMS[k].min} 分鐘成熟，可賣 ${ITEMS[ITEMS[k].crop].p}`:ITEMS[k].home?'家具，擺在自己家裡':'擺飾，全家都看得到',btn('buy',k,ITEMS[k].buy,me.coins<ITEMS[k].buy))).join('')}`},
+  <h3>買東西</h3>${Object.keys(ITEMS).filter(k=>ITEMS[k].buy&&(!ITEMS[k].fest||fest())).map(k=>row(k,ITEMS[k].crop?`${ITEMS[k].min} 分鐘成熟，可賣 ${ITEMS[ITEMS[k].crop].p}`:ITEMS[k].home?'家具，擺在自己家裡':'擺飾，全家都看得到',btn('buy',k,ITEMS[k].buy,me.coins<ITEMS[k].buy))).join('')}`},
  seed(){const ks=Object.keys(me.bag).filter(k=>ITEMS[k]?.crop);return head('要種什麼？')+(ks.length?ks.map(k=>row(k,`×${me.bag[k]}，${ITEMS[k].min} 分鐘成熟`,btn('plant',k,'種下'))).join(''):'<p>沒有種子了，到北邊的魚屋商店買。</p>')},
  fund(){const t=total(),s=stage(),n=STAGES[s];return head('島嶼計畫')+(n?`<p>下一個：<b>${n[0]}</b>。${n[2]}。</p><div class="bar"><i style="width:${Math.min(100,t/n[1]*100)}%"></i></div><p>全家已存 ${t} / ${n[1]} 魚幣</p><div class="opts">${[10,50,200].map(v=>btn('fund',v,'捐 '+v,me.coins<v)).join('')}${btn('fund',me.coins,'全部捐',!me.coins)}</div>`:`<p>所有計畫都完成了！全家一共存了 ${t} 魚幣。</p>`)+
   `<h3>家人的貢獻</h3>${Object.keys(S.fund).filter(i=>S.cats[i]).sort((a,b)=>S.fund[b].total-S.fund[a].total).map(i=>`<div class="row"><div>${esc(S.cats[i].name)}</div><span>${+S.fund[i].total||0}</span></div>`).join('')||'<p>還沒有人捐款，來當第一個。</p>'}`},
@@ -297,10 +311,10 @@ function open(p,a=null){goal=null;if(lob||res){lob=res=null;share()}arg=a;sure=f
 const close=()=>{if(G)endPlay();panel='';if(lob||res)lob=res=null;share();render();save()};
 function join(id){
   const c=S.cats[id];if(!c)return;
-  me={id,name:c.name,fur:c.fur|0,cloth:c.cloth|0,acc:c.acc|0,eye:c.eye|0,skin:0,...SKINS[(c.skin|0)-1]?.look,coins:+c.coins||0,bag:{...c.bag},dex:{...c.dex},wish:c.wish||'',play:c.play||null,x:c.x,y:c.y};
+  me={id,name:c.name,fur:c.fur|0,cloth:c.cloth|0,acc:c.acc|0,eye:c.eye|0,skin:0,...SKINS[(c.skin|0)-1]?.look,coins:+c.coins||0,bag:{...c.bag},dex:{...c.dex},wish:c.wish||'',play:c.play||null,daily:c.daily||null,x:c.x,y:c.y};
   pos.x=+c.x||800;pos.y=+c.y||760;if(!ok(pos.x,pos.y)){const n=freeCell(pos);pos.x=n<0?800:n%GW*GS;pos.y=n<0?760:Math.floor(n/GW)*GS}cam.x=pos.x;cam.y=pos.y;
   try{localStorage.setItem('meow.cat',id)}catch{}
-  for(const i of['top','left'])$(i).hidden=false;$('cover').hidden=true;cv.classList.remove('off');joined=performance.now();panel='';render();hud();claim();share()}
+  for(const i of['top','left'])$(i).hidden=false;$('cover').hidden=true;cv.classList.remove('off');joined=performance.now();panel='';todoWas='';todo();render();hud();claim();share()}
 const DO={
  games(){open('games')},solo1(v){begin(v)},host(v){open('lobby');lob={n:uid(),g:v,host:true};render();share()},go(){if(lob?.host&&plays().some(p=>p.n===lob.n))begin(lob.g,lob.n)},
  close,solo(){store=soloStore();arg=null;render()},back(){open('start')},
@@ -312,7 +326,7 @@ const DO={
   if(me){Object.assign(me,draft,{name:n});close()}
   else{const id=uid();store.put('cats',id,{...draft,name:n,coins:60,bag:{s_radish:3},dex:{},wish:'',x:800,y:760});DO.join(id)}},
  leave(){if(!sure){sure=true;render();return}const id=me.id;DO.quit(0,1);store.del('cats',id);store.del('fund',id);store.del('scores',id);store.del('homes',id);render()},
- quit(_,skip){if(!skip)save();me=null;home=null;gridOf=-1;setEdit(null);fishing=null;for(const i of['top','left','act'])$(i).hidden=true;$('cover').hidden=false;cv.classList.add('off');share();open('start')},
+ quit(_,skip){if(!skip)save();me=null;home=null;early=0;cdShare=myFw=null;gridOf=-1;setEdit(null);fishing=null;for(const i of['top','left','act'])$(i).hidden=true;$('cover').hidden=false;cv.classList.add('off');share();open('start')},
  island(){save();setTimeout(meowLeave,400)},
  place(k){if(home===me.id)return putIn(k);if(home||ITEMS[k].home){toast(home?'這是別人的家，不能擺東西':'這是室內家具，進自己家再擺');return}const x=clamp(pos.x+pos.f*46,100,1500),y=pos.y+6;if(!land(x,y,.93)||!ok(x,y)){toast('這裡放不下，換個地方');return}give(k,-1);store.put('decor',uid(),{k,x:Math.round(x),y:Math.round(y),by:me.id});beep(500,620);close()},
  sell(k){me.coins+=ITEMS[k].p*bag(k);delete me.bag[k];beep(700,900);save();render()},
@@ -554,6 +568,7 @@ function draw(){
   g.setTransform(z,0,0,z,ex,ey);
   if(!home){g.lineCap='round';g.strokeStyle='#ffffff90';g.lineWidth=2.500;for(const[x,y,i]of waves)if(seen(x,y,40,10)){const d=calm?0:Math.sin(t0*.8+i)*9;g.beginPath();g.moveTo(x-16+d,y);g.quadraticCurveTo(x-8+d,y-6,x+d,y);g.quadraticCurveTo(x+8+d,y-6,x+16+d,y);g.stroke()}}
   const L=[],talk=[],lamps=[],add=(y,x,w,hh,f)=>{if(seen(x,y,w,hh))L.push([y,f])};
+  if(!home)festDraw(add,lamps);
   if(home)drawHome(L,lamps);else{
   PLOTS.forEach(([x,y],i)=>{const p=S.plots[i];if(!cropOf(p)||!seen(x,y,50,70))return;if(p.water){rr(g,x-22,y-18,44,36,3,'#4f2f1e70')}
     L.push([y+4,()=>{const r=clamp((now-p.at)/need(p),0,1),sw=calm?0:Math.sin(t0*1.800+i)*.04;g.save();g.translate(x,y+9);g.rotate(sw);
@@ -580,6 +595,7 @@ function draw(){
   for(const b of bits){g.globalAlpha=clamp(b.l*2,0,1);ell(g,b.x,b.y,b.r||5,b.r||5,b.c)}g.globalAlpha=1;
   if(home)dark*=.6;if(dark>0){g.save();g.setTransform(1,0,0,1,0,0);// tints the colours instead of covering them, so night stays bright and clear
     g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${255-49*dark|0},${255-47*dark|0},${255-9*dark|0})`;g.fillRect(0,0,cv.width,cv.height);g.restore();g.globalAlpha=dark*.85;for(const[x,y,r]of lamps)if(seen(x,y+r,r,r*2))g.drawImage(glowPic,x-r,y-r,r*2,r*2);g.globalAlpha=1}
+  if(!home&&(sky.length||dusk))fireworks();
   for(const f of talk)f();
   g.setTransform(cam.r,0,0,cam.r,0,0);if(!home)for(const f of flakes){const w=9*f.s;g.drawImage(petal,((f.x+Math.sin(t0*.5+f.s*9)*.03+t0*.008)%1)*W,((f.y+t0*.03*f.s)%1)*H,w,w)}
 }
@@ -732,9 +748,98 @@ Object.assign(VIEW,{
  homes(){const at={};for(const p of others())if(p.presence.in)(at[p.presence.in]??=[]).push(p.presence.cat);
   return head('要去誰的家？')+`<div class="cats">${[me.id,...Object.keys(S.cats).filter(i=>i!==me.id)].map(i=>`<button data-a="visit" data-v="${esc(i)}"><canvas width="168" height="168" data-cat="${esc(i)}"></canvas>${i===me.id?'我的家':esc(S.cats[i]?.name)+'的家'}${at[i]?`<small>${at[i].length} 人在裡面</small>`:''}</button>`).join('')}</div>`},
  furn(){const th=homeOf(me.id).th,own=Object.keys(me.bag).filter(k=>ITEMS[k]?.deco);return head('家具和房間')+`<h3>房間樣式</h3><div class="opts">${THEMES.map((t,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${i===th}">${t[0]}</button>`).join('')}</div>
-  <h3>背包裡的</h3>${own.map(k=>row(k,`×${me.bag[k]}`,btn('place',k,'擺出來'))).join('')||'<p>沒有收著的家具。</p>'}<h3>買新家具（你有 ${me.coins} 魚幣）</h3>${Object.keys(ITEMS).filter(k=>ITEMS[k].home).map(k=>row(k,ITEMS[k].wall?'掛在牆上':ITEMS[k].flat?'鋪在地上':'放在地上',btn('buyput',k,ITEMS[k].buy,me.coins<ITEMS[k].buy))).join('')}`}
+  <h3>背包裡的</h3>${own.map(k=>row(k,`×${me.bag[k]}`,btn('place',k,'擺出來'))).join('')||'<p>沒有收著的家具。</p>'}<h3>買新家具（你有 ${me.coins} 魚幣）</h3>${Object.keys(ITEMS).filter(k=>ITEMS[k].home&&(!ITEMS[k].fest||fest())).map(k=>row(k,ITEMS[k].wall?'掛在牆上':ITEMS[k].flat?'鋪在地上':'放在地上',btn('buyput',k,ITEMS[k].buy,me.coins<ITEMS[k].buy))).join('')}`}
 });
 Object.assign(DO,{visit(v){goIn(v)},theme(v){const h=myHome();h.th=+v;homeSave(h);render()},buyput(k){if(spend(ITEMS[k].buy)){give(k,1);putIn(k)}}});
+/* ---------- festivals and presents ----------
+   Lunar New Year's Day is written out: the calendars built into phones are a day off in 2027 and 2030.
+   Open the page with ?day=2027-02-05T23:59:40 to see what a day will look like. */
+const CNY=['2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23','2032-02-11','2033-01-31','2034-02-19','2035-02-08'];
+const D1=864e5,midnight=s=>new Date(s+'T00:00').getTime();
+let festAt=0,festNow=null;
+function fest(){const n=fnow();if(Math.abs(n-festAt)<5e3)return festNow;festAt=n;const d=new Date(n),y=d.getFullYear()+(d.getMonth()>5?1:0),ny=new Date(y,0,1).getTime();
+  if(n>ny-7*D1&&n<ny+3*D1)return festNow={id:'ny',n:'跨年',year:y,mid:ny};
+  for(const c of CNY){const m=midnight(c);if(n>m-10*D1&&n<m+15*D1)return festNow={id:'cny',n:'過年',year:y,mid:m}}return festNow=null}
+const party=()=>{const f=fest();if(!f)return 0;const s=(fnow()-f.mid)/1e3,h=hour();if(s>=0&&s<600)return 700;return s>-D1/1e3&&s<(f.id==='cny'?3:1)*D1/1e3&&h>=19&&h<23?5200:0};
+const WISHES=['新年快樂','恭喜發財','身體健康','學業進步','萬事如意','越來越可愛'],SPECIAL=()=>Object.keys(ITEMS).filter(k=>ITEMS[k].fest);
+let red={n:50,w:0},redSeen=new Set;
+const envelopes=()=>me?Object.entries(S.gifts).filter(([,x])=>x.to===me.id&&+x.coin>0):[];
+const canGift=()=>me&&me.daily?.d!==day();
+let todoWas='',todoAt=0;
+function todo(){todoAt=performance.now();const e=$('todo');if(!me)return;const f=fest(),r=envelopes(),b=[];
+  for(const[i,x]of r)if(!redSeen.has(i)){redSeen.add(i);toast(`${S.cats[x.from]?.name||'家人'}包了紅包給你！`,3500);beep(660,880,1040)}
+  if(canGift())b.push(['daily','n_gift','今天的禮物']);if(r.length)b.push(['hong','n_red',`紅包 ×${r.length}`]);
+  if(f){const s=Math.ceil((f.mid-fnow())/1e3),p=v=>String(v).padStart(2,'0');b.push(['fest','',s>D1/1e3?`${f.n}倒數 ${Math.ceil(s/86400)} 天`:s>0?`${f.n}倒數 ${p(s/3600|0)}:${p((s/60|0)%60)}:${p(s%60)}`:f.id==='ny'?'新年快樂':'過年活動'])}
+  const k=b.map(x=>x[0]).join();if(k!==todoWas){todoWas=k;e.innerHTML=b.map(([a,i,t])=>`<button data-a="${a}">${i?`<img src="${esc(ART[i])}" alt="">`:''}<span>${t}</span></button>`).join('')}
+  else b.forEach((x,i)=>{const s=e.children[i].lastChild;if(s.textContent!==x[2])s.textContent=x[2]})}
+$('todo').onclick=e=>{const b=e.target.closest('[data-a]');if(b)open(b.dataset.a)};
+
+/* fireworks: each is worked out from its age alone */
+let sky=[],lastFw=0,myFw=null,autoFw=0,early=0,cdWas=null,cheer=-99,dusk=0,festSeen=new Map;
+const FWC=[['#ff8f8f','#ffe28f'],['#8fd3ff','#ffffff'],['#ffd34d','#ff9d6e'],['#b7f0a5','#ffffff'],['#e3b2ff','#ffc4dd']];
+const boom=(x,y,k)=>{if(sky.length<9)sky.push({x,y,k:k|0,t:t0})};
+const thump=()=>{if(!sound||!ac)return;try{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(45,t+.3);v.gain.setValueAtTime(.10,t);v.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.36)}catch{}};
+function launch(){if(t0-lastFw<.45)return;lastFw=t0;const f=myFw={n:uid(),k:Math.floor(Math.random()*20)};boom(pos.x+pos.f*26,pos.y,f.k);beep(700,900);share();setTimeout(()=>{if(myFw===f){myFw=null;share()}},2500)}
+function fireworks(){sky=sky.filter(f=>t0-f.t<2.500);
+  // the sky darkens a little while they burn
+  dusk+=((sky.length?.42:0)-dusk)*.05;if(dusk>.01){g.fillStyle=`rgba(28,34,84,${dusk})`;g.fillRect(cam.x-W/cam.s,cam.y-H/cam.s,W/cam.s*2,H/cam.s*2)}else dusk=0;
+  for(const f of sky){const a=t0-f.t,up=.75,top=f.y-250;
+    if(a<up){const u=a/up,y=f.y-30-(220)*(1-(1-u)**2);g.strokeStyle='#ffe9b8';g.lineWidth=3;g.beginPath();g.moveTo(f.x,y+20*(1-u)+6);g.lineTo(f.x,y);g.stroke();continue}
+    if(!f.on){f.on=1;if(!home&&!G)thump()}
+    const b=(a-up)/1.750,e=1-(1-b)**3,c=FWC[f.k%5],kind=Math.floor(f.k/5)%4,fall=b*b*46;g.globalAlpha=clamp((1-b)*1.800,0,1);
+    const al=g.globalAlpha,gr=150+b*60;g.globalAlpha=al*(b<.25?1:.55);g.drawImage(glowPic,f.x-gr,top-gr,gr*2,gr*2);g.globalAlpha=al;
+    // a spark with a short tail
+    const e2=1-(1-Math.max(0,b-.09))**3,dot=(dx,dy,i,r=6)=>{dx*=1.350;dy*=1.350;const x=f.x+dx*e,y=top+dy*e+fall;g.strokeStyle=g.fillStyle=c[i%2];g.lineWidth=r*.7*(1-b*.6);g.beginPath();g.moveTo(f.x+dx*e2,top+dy*e2+fall*.8);g.lineTo(x,y);g.stroke();g.beginPath();g.arc(x,y,r*(1-b*.6),0,T);g.fill()};
+    if(kind===1)for(let i=0;i<30;i++){const t=i/30*T;dot(16*Math.sin(t)**3*5.200,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*5.200,0)}
+    else if(kind===2){for(const[x,y,r]of[[0,24,30],[-50,-16,13],[-19,-46,14],[19,-46,14],[50,-16,13]])for(let i=0,n=r>20?16:8;i<n;i++)dot(x+Math.cos(i/n*T)*r,y+Math.sin(i/n*T)*r,r>20?0:1,5)}
+    else for(let j=0;j<(kind?3:2);j++){const n=18-j*5,r=98-j*34;for(let i=0;i<n;i++){const t=(i+j*.5)/n*T;dot(Math.cos(t)*r,Math.sin(t)*r,j)}}
+    g.globalAlpha=1}}
+// the arch north of the square
+const archPic=new Map;
+function arch(f){const id=f.id+f.year+q;let c=archPic.get(id);if(!c){archPic.clear();c=sheet(190*q,150*q);archPic.set(id,c);const k=c.getContext('2d'),F=n=>{k.font=n+'px Huninn,"PingFang TC","Noto Sans CJK TC",sans-serif';k.textAlign='center';k.textBaseline='middle'};k.scale(q,q);k.lineJoin='round';k.lineWidth=2.200;k.strokeStyle=LINE;const cny=f.id==='cny',b=(x,y,w,h,r,c)=>{rr(k,x,y,w,h,r,c);k.stroke()};
+    for(const x of[20,158]){b(x,34,12,112,3,cny?'#c93a32':'#c08c58');ell(k,x+6,146,13,4,'#4b5a2840')}
+    b(8,14,174,34,9,cny?'#e2574c':'#5b7fb8');b(14,19,162,24,6,cny?'#c93a32':'#476a9f');F(20);k.fillStyle='#ffe9a8';k.fillText(cny?'恭喜發財':f.year+' 新年快樂',95,32);
+    poly(k,cny?'#f2bd45':'#ffe28f',18,14,26,1,38,14);k.stroke();poly(k,cny?'#f2bd45':'#ffe28f',152,14,164,1,172,14);k.stroke();
+    if(cny)for(const[x,t]of[[14,'貓來福到年年旺'],[152,'魚躍龍門歲歲春']]){b(x,52,24,90,3,'#e5564a');F(11.500);k.fillStyle='#ffe9a8';[...t].forEach((c,i)=>k.fillText(c,x+12,60+i*12.300))}}
+  g.drawImage(c,800-95,500-146,190,150);
+  if(f.id==='ny')for(let i=0;i<11;i++){const u=i/10,x=800-66+132*u,y=500-94+Math.sin(u*Math.PI)*15,on=calm||Math.sin(t0*3+i*1.700)>-.3;ell(g,x,y,on?4.500:3.500,on?5.500:4.500,on?['#ffe28f','#ff9d8e','#a5e0ff'][i%3]:'#b9a58c')}}
+const GLOW=[[648,520],[952,520],[648,742],[952,742]];
+function festDraw(add,lamps){const f=fest();if(!f)return;add(500,800,110,160,()=>arch(f));lamps.push([800,430,110]);
+  if(f.id==='cny')for(const[x,y]of GLOW){add(y+1,x,40,120,()=>pic('d_lantern',x,y,46));lamps.push([x,y-56,100])}}
+
+function startCount(){early=performance.now()+10400;share()}
+let cdShare=null;
+function festStep(ts){
+  if(ts-todoAt>1000)todo();
+  if(!me){$('cd').hidden=true;return}
+  const f=fest();let s=f?(f.mid-fnow())/1e3:-1e9;if(early){const e=(early-ts)/1e3;if(e>-1)s=e;else early=0}
+  let show=null;if(s>0&&s<=10)show=Math.ceil(s);else if(s<=0&&s>-.9&&typeof cdWas==='number'&&t0-cheer>8){cheer=t0;feel('laugh',6000);beep(520,660,780,1040);for(let i=0;i<9;i++)setTimeout(()=>boom(cam.x+rand(-150,150),cam.y+rand(60,240),Math.floor(Math.random()*20)),i*330)}
+  if(show===null&&t0-cheer<5)show='yay';
+  if(show!==cdWas){cdWas=show;const e=$('cd');e.hidden=show===null;if(show!==null){e.classList.toggle('yay',show==='yay');e.textContent=show==='yay'?(f?.id==='cny'?'恭喜發財！':'新年快樂！'):show;e.style.animation='none';e.offsetWidth;e.style.animation='';if(show!=='yay')beep(show>3?520:700)}}
+  const p=party();if(p&&!home&&!G&&!document.hidden&&ts-autoFw>p){autoFw=ts+rand(-200,400);boom(cam.x+rand(-170,170),cam.y+rand(40,230),Math.floor(Math.random()*20))}}
+// what the others are lighting or counting
+function festPeers(){for(const p of others()){const a=p.presence.fw?.n||'',b=p.presence.cd||'',w=festSeen.get(p.peer);festSeen.set(p.peer,a+'/'+b);if(w===undefined)continue;const[wa,wb]=w.split('/');
+    if(a&&a!==wa&&(p.presence.in||null)===home&&!home)boom((+p.presence.x||0)+(p.presence.f>0?26:-26),+p.presence.y||0,clamp(p.presence.fw.k|0,0,19));
+    if(b&&b!==wb&&!early){early=performance.now()+10200;toast(`${S.cats[p.presence.cat].name}開始倒數了！`)}}}
+Object.assign(VIEW,{
+ daily(){const n=(me.daily?.n||0)+1,left=(7-n%7)%7;if(arg?.got)return head('今天的禮物')+arg.got.map(([k,v])=>k==='coin'?`<div class="row"><img src="${esc(ART.coin)}" alt=""><div>${v} 魚幣</div></div>`:`<div class="row"><img src="${ITEMS[k].src}" alt=""><div>${ITEMS[k].n} ×${v}</div></div>`).join('')+`<p></p><p>明天再來，還有新的禮物。</p>`;
+  if(!canGift())return head('今天的禮物')+'<p>今天已經領過了，明天再來。</p>';
+  return head('今天的禮物')+`<button class="box" data-a="unwrap"><img src="${esc(ART.n_gift)}" alt="">打開</button><p style="text-align:center">${left?`再領 ${left} 次，就有一件擺飾。`:'今天這份有擺飾！'}</p>`},
+ hong(){const r=envelopes();return head('收到的紅包')+(r.map(([i,x])=>`<div class="row"><img src="${esc(ART.n_red)}" alt=""><div>${esc(S.cats[x.from]?.name||'家人')}<small>${WISHES[x.w|0]||WISHES[0]}</small></div>${btn('openRed',i,'打開')}</div>`).join('')||'<p>都打開了。</p>')},
+ fest(){const f=fest();if(!f)return head('節日')+'<p>現在沒有節日活動。</p>';const d=new Date(f.mid-1),on=others().length;
+  return head(f.id==='ny'?'跨年':'過年')+`<p>${f.mid>fnow()?`${d.getMonth()+1} 月 ${d.getDate()} 日晚上 12 點，島上會自動倒數、放煙火。`:f.id==='ny'?'新年快樂！':'新年快樂，恭喜發財！'}在空地按「放煙火」，家人也看得到。</p>
+  <div class="opts"><button class="main" data-a="count">現在一起倒數</button>${f.id==='cny'?'<button data-a="redGo">包紅包</button>':''}<button data-a="festShop">節日擺飾</button></div><p></p><small>小朋友要早睡，可以提早按「現在一起倒數」，${on?'在線的家人會一起開始':'家人在線時會一起開始'}。</small>`},
+ red(){const ids=Object.keys(S.cats).filter(i=>i!==me.id),pickd=(a,v,t,on)=>`<button data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;return head('包紅包')+`<p>你有 ${me.coins} 魚幣</p><h3>包多少</h3><div class="opts">${[10,50,100,200].map(n=>pickd('redN',n,n,red.n===n)).join('')}</div><h3>祝福的話</h3><div class="opts">${WISHES.map((w,i)=>pickd('redW',i,w,red.w===i)).join('')}</div><h3>給誰</h3>${ids.length?`<div class="opts">${ids.map(i=>btn('redTo',i,esc(S.cats[i].name),me.coins<red.n)).join('')}</div>${ids.length>1?`<p></p><button class="main" data-a="redAll" ${me.coins<red.n*ids.length?'disabled':''}>每個人都包（共 ${red.n*ids.length}）</button>`:''}`:'<p>島上還沒有別的貓。</p>'}`},
+ festShop(){return head('節日擺飾')+`<p>你有 ${me.coins} 魚幣。只有節日期間買得到。</p>${SPECIAL().map(k=>row(k,ITEMS[k].home?'掛在自己家的牆上':'島上和家裡都能擺',btn('buy',k,ITEMS[k].buy,me.coins<ITEMS[k].buy))).join('')}`}
+});
+const sendRed=ids=>{if(!spend(red.n*ids.length))return;for(const i of ids)store.put('gifts',uid(),{to:i,from:me.id,coin:red.n,w:red.w});save();beep(660,880);feel('love');toast(ids.length>1?`包了 ${ids.length} 個紅包`:`包給${S.cats[ids[0]].name}了`);render()};
+Object.assign(DO,{
+ unwrap(){if(!canGift())return render();const n=(me.daily?.n||0)+1,f=fest(),s=f?(fnow()-f.mid)/D1:-1,big=f&&s>=0&&s<(f.id==='cny'?3:1),any=a=>a[Math.floor(Math.random()*a.length)],got=[['coin',big?88:15+Math.floor(Math.random()*16)],[any(['apple','peach','s_radish','s_tomato']),2]];
+  if(big)got.push([any(SPECIAL()),1]);else if(n%7===0)got.push([any(Object.keys(ITEMS).filter(k=>ITEMS[k].deco&&!ITEMS[k].fest&&ITEMS[k].buy<=130)),1]);
+  me.daily={d:day(),n};for(const[k,v]of got)k==='coin'?me.coins+=v:give(k,v);arg={got};save();todo();render();beep(520,660,880);feel('love')},
+ openRed(i){const x=S.gifts[i];if(!x||x.to!==me.id||!(+x.coin>0))return render();const n=clamp(+x.coin|0,0,9999);store.del('gifts',i);me.coins+=n;save();todo();beep(520,660,880,1040);feel('love');toast(`${n} 魚幣！${WISHES[x.w|0]||''}`,3200);if(envelopes().length)render();else close()},
+ count(){close();if(!early){cdShare=uid();startCount();setTimeout(()=>{cdShare=null;share()},9000)}},redGo(){open('red')},festShop(){open('festShop')},redN(v){red.n=+v;render()},redW(v){red.w=+v;render()},
+ redTo(v){if(S.cats[v])sendRed([v])},redAll(){sendRed(Object.keys(S.cats).filter(i=>i!==me.id))}});
 
 /* ---------- finding a way round things ---------- */
 const GS=20,GW=84,GH=70;let gridOf=-1,grid=null;
@@ -779,6 +884,7 @@ function step(ts){
     if((pos.mv||wasMv!==pos.mv)&&ts-sent>80){sent=ts;wasMv=pos.mv;share()}
     if(ts-actAt>90||panel){actAt=ts;const a=panel?null:action(),b=$('act'),l=a?a.t:'';if(b.hidden!==!a)b.hidden=!a;if(l!==label0){label0=l;b.textContent=l;const ic=l==='釣魚'?'rod':l==='澆水'?'can':'';if(ic){const i=new Image;i.src=ART[ic];i.alt='';b.prepend(i)}b.classList.toggle('pull',!!a?.pull)}}
   }
+  festStep(ts);
   // family members are shown a moment late, sliding between the places they reported
   for(const p of others()){const x=+p.presence.x,y=+p.presence.y;if(!isFinite(x)||!isFinite(y))continue;if(soft[p.peer]&&soft[p.peer].in!==p.presence.in)delete soft[p.peer];
     const s=soft[p.peer]??={x,y,in:p.presence.in,q:[{t:ts,x,y}]},e=s.q[s.q.length-1];
@@ -792,7 +898,7 @@ function step(ts){
   requestAnimationFrame(step)}
 
 /* ---------- connect ---------- */
-const refresh=()=>{hud();if(['start','fund','games','homes'].includes(panel))render()};
+const refresh=()=>{hud();if(['start','fund','games','homes','hong'].includes(panel))render()};
 async function start(d={}){
   fit();requestAnimationFrame(step);
   if(window.meowGate){$('panel').hidden=true;await meowGate($('gate'));$('gate').hidden=true}
@@ -801,10 +907,10 @@ async function start(d={}){
   const use=window.claude?.use;
   if(!use){clearTimeout(slow);store=soloStore();render();return}
   use('room').then(r=>{if(!r)return;room=r;const sig=()=>others().map(p=>p.presence.cat).sort().join();let was='';
-    r.onPeers(c=>{peers=c.peers;c.left.forEach(p=>delete soft[p.peer]);const s=sig();if(s!==was){was=s;refresh()}meet()},()=>{peers=[];refresh()});if(me)share()}).catch(()=>{});
+    r.onPeers(c=>{peers=c.peers;c.left.forEach(p=>delete soft[p.peer]);const s=sig();if(s!==was){was=s;refresh()}meet();festPeers()},()=>{peers=[];refresh()});if(me)share()}).catch(()=>{});
   try{const db=await use('db');if(store)return;
     if(!db){arg='slow';render();return}
-    const s=dbStore(db);await Promise.all(Object.keys(S).map(c=>s.watch(c,()=>{if(store!==s)return;if(c==='gifts')claim();if(c==='homes'||c==='cats')roomFresh();refresh()})));
+    const s=dbStore(db);await Promise.all(Object.keys(S).map(c=>s.watch(c,()=>{if(store!==s)return;if(c==='gifts'){claim();todo()}if(c==='homes'||c==='cats')roomFresh();refresh()})));
     if(store)return;clearTimeout(slow);store=s;arg=null;
     if(d.cat&&S.cats[d.cat])join(d.cat);else render()
   }catch(e){if(!store){arg='slow';render()}}}
