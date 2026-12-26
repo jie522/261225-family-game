@@ -92,8 +92,8 @@ Row 3: (9) a wooden fairground game booth with a blue and cream striped awning, 
 Same soft hand-painted style, same brown outline, same warm colors and same upper-left light on every sprite. Each one is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Every opening and gap shows the background color. Plain solid magenta background (#FF00FF), no cast shadows, no characters, absolutely no text or letters, no grid lines. Aspect ratio 4:3, highest resolution.
 ```
 
-## 寵物、花、星星和服裝（一張 24 個，還沒產）
-現在用的是程式畫的圖，不產也能玩。附上村莊那張圖當參考。其他花色、翅膀和披風的顏色會由這張衍生。
+## 寵物、花、星星和服裝（一張 24 個）
+遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。其他花色、花苞、流星、小窩、側面披風和披風的顏色由這張衍生；頭飾、蝴蝶翅膀、龍翅膀、望遠鏡、旗子和星空地毯是程式畫的。
 ```
 Using the attached image as the style reference, create one high-resolution sheet of exactly 24 separate cozy cat-island game sprites in a clean grid, 6 columns by 4 rows, in this order.
 Row 1, six baby animals standing still, each seen from the side and facing right: (1) a cream and orange shiba puppy with a red collar and a curled tail; (2) a white bunny with upright ears and a round tail; (3) a round yellow chick; (4) a white duckling with a small teal scarf; (5) a brown hedgehog carrying a tiny red apple on its back; (6) a pink piglet with a small blue bow on one ear.
