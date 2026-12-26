@@ -83,7 +83,7 @@ Using the attached image as the style reference, create one sheet of 10 separate
 ```
 
 ## 遊樂園和豪華貓屋（一張 12 個）
-現在遊樂園的圖是程式畫的，可以直接玩。想換成手繪風格時用這段，附上村莊那張圖當參考。招牌上的字由程式寫，圖裡不要有字。
+遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。招牌上的字由程式寫，圖裡不要有字。
 ```
 Using the attached image as the style reference, create one high-resolution sheet of exactly 12 separate cozy cat-themed amusement park game sprites in a clean grid, 4 columns by 3 rows, in this order.
 Row 1: (1) a round ferris wheel rim with spokes, coral and cream, small light bulbs around the edge and a golden hub with a paw print, perfectly circular, seen exactly from the front, with no cabins and no stand; (2) a light blue A-shaped ferris wheel support stand on a wooden platform, with no wheel; (3) one small coral ferris wheel cabin with a cat-ear roof, a wide open empty window you can see through, and a paw print on the front, no character inside; (4) a carousel canopy roof only, coral and cream stripes, scalloped edge, light bulbs and a small flag on top, no poles.
