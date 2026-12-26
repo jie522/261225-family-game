@@ -91,3 +91,15 @@ Row 2: (5) an empty round carousel platform only, wooden floor and a coral rim w
 Row 3: (9) a wooden fairground game booth with a blue and cream striped awning, an empty dark interior and a blank cream sign on top; (10) a pink snack cart with two wheels, a striped awning, cotton candy and popcorn on the counter and a blank sign; (11) a wide entrance arch with red and cream candy-striped posts, a blank blue curved sign with cat ears and light bulbs, open and see-through in the middle; (12) a large luxurious two-storey cat mansion with orange roof tiles, two cat ears on the roof, a round tower, a wooden porch, flower boxes and a red front door.
 Same soft hand-painted style, same brown outline, same warm colors and same upper-left light on every sprite. Each one is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Every opening and gap shows the background color. Plain solid magenta background (#FF00FF), no cast shadows, no characters, absolutely no text or letters, no grid lines. Aspect ratio 4:3, highest resolution.
 ```
+
+## 寵物、花、星星和服裝（一張 24 個，還沒產）
+現在用的是程式畫的圖，不產也能玩。附上村莊那張圖當參考。其他花色、翅膀和披風的顏色會由這張衍生。
+```
+Using the attached image as the style reference, create one high-resolution sheet of exactly 24 separate cozy cat-island game sprites in a clean grid, 6 columns by 4 rows, in this order.
+Row 1, six baby animals standing still, each seen from the side and facing right: (1) a cream and orange shiba puppy with a red collar and a curled tail; (2) a white bunny with upright ears and a round tail; (3) a round yellow chick; (4) a white duckling with a small teal scarf; (5) a brown hedgehog carrying a tiny red apple on its back; (6) a pink piglet with a small blue bow on one ear.
+Row 2: the same six animals in the same order, same size, same colors, still facing right, now in the middle of a walking step with the legs apart; the bunny is in mid hop.
+Row 3: the same six animals in the same order, same size, same colors, still facing right, now lying down asleep with closed eyes.
+Row 4: (19) one white tulip with a green stem and two leaves; (20) a standing wooden lamp with a big glowing smiling star on top; (21) a crescent moon shaped rocking chair with a purple cushion; (22) one single white feathered angel wing, the right wing, attached side on the left and spread out to the right; (23) a red hero cape seen flat from behind, narrow at the top and wide at the bottom, gold trim and a golden paw print, no character; (24) a small cottage with a green cat-ear roof, a round paw print sign, an open door and flower boxes.
+Same soft hand-painted style, same brown outline, same warm colors and same upper-left light on every sprite. The animals are cute with big heads and short legs. Each sprite is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Plain solid magenta background (#FF00FF), no cast shadows, no cats, no people, absolutely no text or letters, no grid lines. Aspect ratio 3:2, highest resolution.
+```
+代號：`pt_dog0`～`pt_pig2`（0 站、1 走、2 睡）、`fl_*`、`d_star`、`h_moon`、`lx_wing1`、`lx_cape1`、`g_pets`。
