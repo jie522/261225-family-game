@@ -93,7 +93,7 @@ Same soft hand-painted style, same brown outline, same warm colors and same uppe
 ```
 
 ## 寵物、花、星星和服裝（一張 24 個）
-遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。其他花色、花苞、流星、小窩、側面披風和披風的顏色由這張衍生；頭飾、蝴蝶翅膀、龍翅膀、望遠鏡、旗子和星空地毯是程式畫的。
+遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。其他花色、花苞、流星、小窩、側面披風和披風的顏色由這張衍生；頭飾、蝴蝶翅膀、龍翅膀、望遠鏡、旗子和星空地毯在下一段。
 ```
 Using the attached image as the style reference, create one high-resolution sheet of exactly 24 separate cozy cat-island game sprites in a clean grid, 6 columns by 4 rows, in this order.
 Row 1, six baby animals standing still, each seen from the side and facing right: (1) a cream and orange shiba puppy with a red collar and a curled tail; (2) a white bunny with upright ears and a round tail; (3) a round yellow chick; (4) a white duckling with a small teal scarf; (5) a brown hedgehog carrying a tiny red apple on its back; (6) a pink piglet with a small blue bow on one ear.
@@ -103,3 +103,29 @@ Row 4: (19) one white tulip with a green stem and two leaves; (20) a standing wo
 Same soft hand-painted style, same brown outline, same warm colors and same upper-left light on every sprite. The animals are cute with big heads and short legs. Each sprite is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Plain solid magenta background (#FF00FF), no cast shadows, no cats, no people, absolutely no text or letters, no grid lines. Aspect ratio 3:2, highest resolution.
 ```
 代號：`pt_dog0`～`pt_pig2`（0 站、1 走、2 睡）、`fl_*`、`d_star`、`h_moon`、`lx_wing1`、`lx_cape1`、`g_pets`。
+
+## 博物館、寶藏、頭飾和翅膀（一張 24 個）
+遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。
+```
+Using the attached image as the style reference, create one high-resolution sheet of exactly 24 separate cozy cat-island game sprites in a clean grid, 6 columns by 4 rows, in this order.
+Row 1: (1) a small cream stone museum building seen from the front, four columns, a blue roof with two cat ears, a round golden paw print sign, a wooden double door and steps; (2) a closed wooden treasure chest with gold bands and a paw print lock; (3) the same treasure chest wide open, full of gold coins and gems; (4) an unrolled old treasure map with a dotted path and a red X; (5) a golden sitting cat statue on a stone base; (6) a wooden framed aquarium with cat ears on top, three small fish, green water plants and coral.
+Row 2: (7) a small pile of three snowballs; (8) one single round snowball; (9) a coral red music note; (10) a blue and gold telescope on a wooden tripod, pointing up to the right; (11) a black and white checkered race flag on a cream pole; (12) a golden trophy cup with cat ear handles.
+Row 3, headwear seen from the front, with no head and no character: (13) a golden headband with a blue gem and two small white wings; (14) a purple wizard hat with gold stars; (15) a small golden princess tiara with a pink heart gem; (16) a navy blue pirate captain hat with gold trim and a cute cat skull; (17) a thin flower headband with two butterfly antennae; (18) a simple golden halo ring.
+Row 4: (19) a golden king crown with colorful gems and red velvet; (20) a golden unicorn horn on a headband with rainbow colored hair tufts; (21) a golden headband with two curved dragon horns; (22) one single blue and purple butterfly wing, the right wing, attached side on the left and spread out to the right; (23) one single golden dragon wing, the right wing, attached side on the left and spread out to the right; (24) an oval dark blue rug with golden stars and a crescent moon, seen from slightly above.
+Same soft hand-painted style, same brown outline, same warm colors and same upper-left light on every sprite. Each sprite is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Every opening and gap shows the background color. Plain solid magenta background (#FF00FF), no glow, no cast shadows, no characters, absolutely no text or letters, no grid lines. Aspect ratio 3:2, highest resolution.
+```
+代號：`g_museum`、`n_chest`、`n_open`、`n_map`、`d_statue`、`h_tank`、`n_snow`、`n_ball`、`n_note`、`g_scope`、`g_flag`、`n_cup`、`lx_h1`～`lx_h9`、`lx_wing2`、`lx_wing3`、`h_stars`。
+
+## 鳥（一張 24 個）
+遊戲裡已經換成用這段產的圖。想重畫時再用，附上村莊那張圖當參考。
+```
+Using the attached image as the style reference, create one high-resolution sprite sheet of exactly 24 separate cozy cat-island birds in a clean grid, 6 columns by 4 rows. Every bird is seen from the side and faces right.
+Row 1: a plump white seagull with light gray wings, dark gray wing tips, a yellow-orange beak and small orange feet.
+Row 2: a small round bluebird with a sky blue back, a cream belly and soft orange cheeks.
+Row 3: a tiny chubby yellow songbird with a cream belly and light brown wings.
+Row 4: a round brown baby owl with a cream face, big friendly eyes and small ear tufts.
+In every row the same bird appears 6 times, with the same size, same colors and same head, in these poses from left to right: (1) flying, both wings raised high above the body; (2) flying, both wings half raised and spread; (3) flying, both wings stretched out level; (4) flying, both wings pushed down below the body; (5) standing still on two feet with folded wings; (6) standing and bending forward to peck the ground.
+In the four flying poses the body stays level and at the same height inside its cell, the feet are tucked in, and only the wings change. The wings are thick, soft and rounded, with a few painted layered feathers.
+Same soft hand-painted watercolor storybook style, same thin warm brown outline, same warm colors and same upper-left light on every sprite. Cute round bodies, big heads, small beaks. Each bird is complete, centered in its own cell with wide empty space around it, not touching each other and not cropped. Plain solid magenta background (#FF00FF), no cast shadows, no branches, no ground, no other animals, absolutely no text or letters, no grid lines. Aspect ratio 3:2, highest resolution.
+```
+代號：`bd_g0`～`bd_o5`（g 海鷗、b 藍鳥、y 黃鳥、o 貓頭鷹；0～3 翅膀由高到低、4 站、5 啄）。

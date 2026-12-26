@@ -112,6 +112,7 @@ const fade=(p,v,s)=>{const t=E.ac.currentTime;p.cancelScheduledValues(t);p.setTa
 const pickSong=()=>want==='day'?(turn%2?'stroll':'day'):want;
 function tick(){if(!ok())return;const t=E.ac.currentTime;
   if(!set.m){cur='';return ambient(t)}
+  if(sc.song==='mute'){if(cur){fade(E.mus.gain,0,.12);cur='';rest=0}return ambient(t)}
   const kind=cur==='stroll'?'day':cur;
   if(kind!==want){if(cur&&next>t-1&&!rest){rest=t+1.1;fade(E.mus.gain,0,.3)}if(!cur||t>=rest){cur=pickSong();nBar=pass=0;rest=0;next=t+.15;fade(E.mus.gain,MV,.25)}return ambient(t)}
   if(rest){if(t<rest)return ambient(t);rest=0;turn++;cur=pickSong();nBar=pass=0;next=t+.1}
@@ -130,7 +131,8 @@ window.MeowSound={
  get music(){return!!set.m},get effects(){return!!set.s},
  setMusic(v){set.m=v?1:0;keep();wake();if(E){fade(E.mus.gain,v?MV:0,.2);if(v){cur='';rest=0}}},
  setEffects(v){set.s=v?1:0;keep();wake();if(E){fade(E.sfx.gain,v?.8:0,.05);fade(E.amb.gain,v?.6:0,.2)}},
- scene(o){sc=o;want=o.song},
+ scene(o){sc=o;if(o.song!=='mute')want=o.song},
+ note(m,v=.6){if(ok()&&set.s)E.note('kalimba',m,E.ac.currentTime,v,E.sfx)},
  play(n,v=1,r=1){if(ok()&&set.s)E.play(E.fx(n),E.sfx,E.ac.currentTime,v,r)},
  // little marimba phrases for the buttons, always in tune with one another
  chime(...f){if(!ok()||!set.s)return;const t=E.ac.currentTime;let l=0;f.forEach((x,i)=>{let m=tune(x);if(i&&x>f[i-1]&&m<=l)m=l+(l%12===4||l%12===9?3:2);l=m;E.note('kalimba',m,t+i*.09,.5,E.sfx)})},
